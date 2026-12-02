@@ -1,0 +1,691 @@
+[
+ {
+  "key": "li2022pi",
+  "bib_title": "Positive-incentive Noise",
+  "bib_year": "2022",
+  "bib_doi": "10.1109/TNNLS.2022.3224577",
+  "bib_first_author": "li",
+  "cr_doi": "10.1109/tnnls.2022.3224577",
+  "cr_title": "Positive-Incentive Noise",
+  "cr_years": [
+   "2024"
+  ],
+  "cr_first_author": "li",
+  "cr_container": "IEEE Transactions on Neural Networks and Learning Systems",
+  "title_sim": 1.0,
+  "ok": {
+   "title": true,
+   "year": false,
+   "first_author": true
+  },
+  "status": "PARTIAL"
+ },
+ {
+  "key": "zhang2023vpn",
+  "bib_title": "Variational Positive-incentive Noise: How Noise Benefits Models",
+  "bib_year": "2023",
+  "bib_doi": "",
+  "bib_first_author": "zhang",
+  "cr_doi": "10.1109/tpami.2025.3575295",
+  "cr_title": "Variational Positive-Incentive Noise: How Noise Benefits Models",
+  "cr_years": [
+   "2025"
+  ],
+  "cr_first_author": "zhang",
+  "cr_container": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+  "title_sim": 1.0,
+  "ok": {
+   "title": true,
+   "year": false,
+   "first_author": true
+  },
+  "status": "PARTIAL"
+ },
+ {
+  "key": "huang2025pini",
+  "bib_title": "Enhance Vision-Language Alignment with Noise",
+  "bib_year": "2025",
+  "bib_doi": "10.1609/aaai.v39i16.33918",
+  "bib_first_author": "huang",
+  "cr_doi": "10.1609/aaai.v39i16.33918",
+  "cr_title": "Enhance Vision-Language Alignment with Noise",
+  "cr_years": [
+   "2025"
+  ],
+  "cr_first_author": "huang",
+  "cr_container": "Proceedings of the AAAI Conference on Artificial Intelligence",
+  "title_sim": 1.0,
+  "ok": {
+   "title": true,
+   "year": true,
+   "first_author": true
+  },
+  "status": "MATCH"
+ },
+ {
+  "key": "zhu2026mung",
+  "bib_title": "Explore How to Inject Beneficial Noise in {MLLMs}",
+  "bib_year": "2026",
+  "bib_doi": "10.1609/aaai.v40i34.40153",
+  "bib_first_author": "zhu",
+  "cr_doi": "10.1609/aaai.v40i34.40153",
+  "cr_title": "Explore How to Inject Beneficial Noise in MLLMs",
+  "cr_years": [
+   "2026"
+  ],
+  "cr_first_author": "zhu",
+  "cr_container": "Proceedings of the AAAI Conference on Artificial Intelligence",
+  "title_sim": 1.0,
+  "ok": {
+   "title": true,
+   "year": true,
+   "first_author": true
+  },
+  "status": "MATCH"
+ },
+ {
+  "key": "zhu2026brmf",
+  "bib_title": "Beneficial Noise Learning for Robust Multimodal Fusion",
+  "bib_year": "2026",
+  "bib_doi": "10.1109/TMM.2026.3668492",
+  "bib_first_author": "zhu",
+  "cr_doi": "10.1109/tmm.2026.3668492",
+  "cr_title": "Beneficial Noise Learning for Robust Multimodal Fusion",
+  "cr_years": [
+   "2026"
+  ],
+  "cr_first_author": "zhu",
+  "cr_container": "IEEE Transactions on Multimedia",
+  "title_sim": 1.0,
+  "ok": {
+   "title": true,
+   "year": true,
+   "first_author": true
+  },
+  "status": "MATCH"
+ },
+ {
+  "key": "zhao2026tempo",
+  "bib_title": "{TEMPO}: Training-time Equilibration of Modalities for Per-sample Optimization in Multimodal Sentiment",
+  "bib_year": "2026",
+  "bib_doi": "10.1109/TAFFC.2026.3657064",
+  "bib_first_author": "zhao",
+  "cr_doi": "10.1109/taffc.2026.3657064",
+  "cr_title": "TEMPO: Training-Time Equilibration of Modalities for Per-Sample Optimization in Multimodal Sentiment",
+  "cr_years": [
+   "2026"
+  ],
+  "cr_first_author": "zhao",
+  "cr_container": "IEEE Transactions on Affective Computing",
+  "title_sim": 1.0,
+  "ok": {
+   "title": true,
+   "year": true,
+   "first_author": true
+  },
+  "status": "MATCH"
+ },
+ {
+  "key": "xu2027cogload",
+  "bib_title": "Modeling model load states in multimodal learning: a cognitive load theory inspired framework for balanced multimodal learning",
+  "bib_year": "2027",
+  "bib_doi": "10.1016/j.inffus.2026.104662",
+  "bib_first_author": "xu",
+  "cr_doi": "10.1016/j.inffus.2026.104662",
+  "cr_title": "Modeling model load states in multimodal learning: a cognitive load theory inspired framework for balanced multimodal learning",
+  "cr_years": [
+   "2027"
+  ],
+  "cr_first_author": "xu",
+  "cr_container": "Information Fusion",
+  "title_sim": 1.0,
+  "ok": {
+   "title": true,
+   "year": true,
+   "first_author": true
+  },
+  "status": "MATCH"
+ },
+ {
+  "key": "wu2026gani",
+  "bib_title": "Curvature-guided anisotropic noise injection for robust multimodal data processing in neuroscience and perception science",
+  "bib_year": "2026",
+  "bib_doi": "10.3389/fnins.2026.1890713",
+  "bib_first_author": "wu",
+  "cr_doi": "10.3389/fnins.2026.1890713",
+  "cr_title": "Curvature-guided anisotropic noise injection for robust multimodal data processing in neuroscience and perception science",
+  "cr_years": [
+   "2026"
+  ],
+  "cr_first_author": "wu",
+  "cr_container": "Frontiers in Neuroscience",
+  "title_sim": 1.0,
+  "ok": {
+   "title": true,
+   "year": true,
+   "first_author": true
+  },
+  "status": "MATCH"
+ },
+ {
+  "key": "wang2025raft",
+  "bib_title": "{RAFT}: Robust Adversarial Fusion Transformer for multimodal sentiment analysis",
+  "bib_year": "2025",
+  "bib_doi": "10.1016/j.array.2025.100445",
+  "bib_first_author": "wang",
+  "cr_doi": "10.1016/j.array.2025.100445",
+  "cr_title": "RAFT: Robust Adversarial Fusion Transformer for multimodal sentiment analysis",
+  "cr_years": [
+   "2025"
+  ],
+  "cr_first_author": "wang",
+  "cr_container": "Array",
+  "title_sim": 1.0,
+  "ok": {
+   "title": true,
+   "year": true,
+   "first_author": true
+  },
+  "status": "MATCH"
+ },
+ {
+  "key": "liu2026fedvpn",
+  "bib_title": "{FedVPN}: A Federated Multi-Modal Perception Framework for Multi-{UAV} in Mountain Search and Rescue",
+  "bib_year": "2026",
+  "bib_doi": "10.3390/electronics15122678",
+  "bib_first_author": "liu",
+  "cr_doi": "10.3390/electronics15122678",
+  "cr_title": "FedVPN: A Federated Multi-Modal Perception Framework for Multi-UAV in Mountain Search and Rescue",
+  "cr_years": [
+   "2026"
+  ],
+  "cr_first_author": "liu",
+  "cr_container": "Electronics",
+  "title_sim": 1.0,
+  "ok": {
+   "title": true,
+   "year": true,
+   "first_author": true
+  },
+  "status": "MATCH"
+ },
+ {
+  "key": "tian2026nilm",
+  "bib_title": "{NILM-LIAN}: A beneficial noise learning framework for multimodal electrical signal processing in smart grid load monitoring",
+  "bib_year": "2026",
+  "bib_doi": "10.1016/j.sigpro.2026.110649",
+  "bib_first_author": "tian",
+  "cr_doi": "10.1016/j.sigpro.2026.110649",
+  "cr_title": "NILM-LIAN: A beneficial noise learning framework for multimodal electrical signal processing in smart grid load monitoring",
+  "cr_years": [
+   "2026"
+  ],
+  "cr_first_author": "tian",
+  "cr_container": "Signal Processing",
+  "title_sim": 1.0,
+  "ok": {
+   "title": true,
+   "year": true,
+   "first_author": true
+  },
+  "status": "MATCH"
+ },
+ {
+  "key": "peng2022ogm",
+  "bib_title": "Balanced Multimodal Learning via On-the-fly Gradient Modulation",
+  "bib_year": "2022",
+  "bib_doi": "10.1109/CVPR52688.2022.00806",
+  "bib_first_author": "peng",
+  "cr_doi": "10.1109/cvpr52688.2022.00806",
+  "cr_title": "Balanced Multimodal Learning via On-the-fly Gradient Modulation",
+  "cr_years": [
+   "2022"
+  ],
+  "cr_first_author": "peng",
+  "cr_container": "2022 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+  "title_sim": 1.0,
+  "ok": {
+   "title": true,
+   "year": true,
+   "first_author": true
+  },
+  "status": "MATCH"
+ },
+ {
+  "key": "ma2022missing",
+  "bib_title": "Are Multimodal Transformers Robust to Missing Modality?",
+  "bib_year": "2022",
+  "bib_doi": "10.1109/CVPR52688.2022.01764",
+  "bib_first_author": "ma",
+  "cr_doi": "10.1109/cvpr52688.2022.01764",
+  "cr_title": "Are Multimodal Transformers Robust to Missing Modality?",
+  "cr_years": [
+   "2022"
+  ],
+  "cr_first_author": "ma",
+  "cr_container": "2022 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+  "title_sim": 1.0,
+  "ok": {
+   "title": true,
+   "year": true,
+   "first_author": true
+  },
+  "status": "MATCH"
+ },
+ {
+  "key": "cao2014crema",
+  "bib_title": "{CREMA-D}: Crowd-Sourced Emotional Multimodal Actors Dataset",
+  "bib_year": "2014",
+  "bib_doi": "10.1109/TAFFC.2014.2336244",
+  "bib_first_author": "cao",
+  "cr_doi": "10.1109/taffc.2014.2336244",
+  "cr_title": "CREMA-D: Crowd-Sourced Emotional Multimodal Actors Dataset",
+  "cr_years": [
+   "2014"
+  ],
+  "cr_first_author": "cao",
+  "cr_container": "IEEE Transactions on Affective Computing",
+  "title_sim": 1.0,
+  "ok": {
+   "title": true,
+   "year": true,
+   "first_author": true
+  },
+  "status": "MATCH"
+ },
+ {
+  "key": "vielzeuf2018centralnet",
+  "bib_title": "{CentralNet}: a Multilayer Approach for Multimodal Fusion",
+  "bib_year": "2018",
+  "bib_doi": "10.1007/978-3-030-11024-6_44",
+  "bib_first_author": "vielzeuf",
+  "cr_doi": "10.1007/978-3-030-11024-6_44",
+  "cr_title": "CentralNet: A Multilayer Approach for Multimodal Fusion",
+  "cr_years": [
+   "2019"
+  ],
+  "cr_first_author": "vielzeuf",
+  "cr_container": "Lecture Notes in Computer Science",
+  "title_sim": 1.0,
+  "ok": {
+   "title": true,
+   "year": false,
+   "first_author": true
+  },
+  "status": "PARTIAL"
+ },
+ {
+  "key": "bishop1995noise",
+  "bib_title": "Training with Noise is Equivalent to {Tikhonov} Regularization",
+  "bib_year": "1995",
+  "bib_doi": "10.1162/neco.1995.7.1.108",
+  "bib_first_author": "bishop",
+  "cr_doi": "10.1162/neco.1995.7.1.108",
+  "cr_title": "Training with Noise is Equivalent to Tikhonov Regularization",
+  "cr_years": [
+   "1995"
+  ],
+  "cr_first_author": "bishop",
+  "cr_container": "Neural Computation",
+  "title_sim": 1.0,
+  "ok": {
+   "title": true,
+   "year": true,
+   "first_author": true
+  },
+  "status": "MATCH"
+ },
+ {
+  "key": "srivastava2014dropout",
+  "bib_title": "Dropout: A Simple Way to Prevent Neural Networks from Overfitting",
+  "bib_year": "2014",
+  "bib_doi": "",
+  "bib_first_author": "srivastava",
+  "cr_doi": "10.9734/ajrcos/2025/v18i2569",
+  "cr_title": "Dropout: An Effective Approach to Prevent Neural Networks from Overfitting",
+  "cr_years": [
+   "2025"
+  ],
+  "cr_first_author": "ali",
+  "cr_container": "Asian Journal of Research in Computer Science",
+  "title_sim": 0.847,
+  "ok": {
+   "title": false,
+   "year": false,
+   "first_author": false
+  },
+  "status": "PARTIAL"
+ },
+ {
+  "key": "neverova2016moddrop",
+  "bib_title": "{ModDrop}: Adaptive Multi-Modal Gesture Recognition",
+  "bib_year": "2016",
+  "bib_doi": "10.1109/TPAMI.2015.2461544",
+  "bib_first_author": "neverova",
+  "cr_doi": "10.1109/tpami.2015.2461544",
+  "cr_title": "ModDrop: Adaptive Multi-Modal Gesture Recognition",
+  "cr_years": [
+   "2016"
+  ],
+  "cr_first_author": "neverova",
+  "cr_container": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+  "title_sim": 1.0,
+  "ok": {
+   "title": true,
+   "year": true,
+   "first_author": true
+  },
+  "status": "MATCH"
+ },
+ {
+  "key": "hendrycks2019benchmarking",
+  "bib_title": "Benchmarking Neural Network Robustness to Common Corruptions and Perturbations",
+  "bib_year": "2019",
+  "bib_doi": "",
+  "bib_first_author": "hendrycks",
+  "cr_doi": "10.52202/079017-1119",
+  "cr_title": "Improving robustness to corruptions with multiplicative weight perturbations",
+  "cr_years": [
+   "2024"
+  ],
+  "cr_first_author": "trinh",
+  "cr_container": "Advances in Neural Information Processing Systems 37",
+  "title_sim": 0.61,
+  "ok": {
+   "title": false,
+   "year": false,
+   "first_author": false
+  },
+  "status": "PARTIAL"
+ },
+ {
+  "key": "yin2019fourier",
+  "bib_title": "A {Fourier} Perspective on Model Robustness in Computer Vision",
+  "bib_year": "2019",
+  "bib_doi": "",
+  "bib_first_author": "yin",
+  "cr_doi": "10.1109/iccv51701.2025.01743",
+  "cr_title": "Semantic Watermarking Reinvented: Enhancing Robustness and Generation Quality with Fourier Integrity",
+  "cr_years": [
+   "2025"
+  ],
+  "cr_first_author": "lee",
+  "cr_container": "2025 IEEE/CVF International Conference on Computer Vision (ICCV)",
+  "title_sim": 0.415,
+  "ok": {
+   "title": false,
+   "year": false,
+   "first_author": false
+  },
+  "status": "PARTIAL"
+ },
+ {
+  "key": "rusak2020simple",
+  "bib_title": "A Simple Way to Make Neural Networks Robust Against Diverse Image Corruptions",
+  "bib_year": "2020",
+  "bib_doi": "10.1007/978-3-030-58580-8_4",
+  "bib_first_author": "rusak",
+  "cr_doi": "10.1007/978-3-030-58580-8_4",
+  "cr_title": "A Simple Way to Make Neural Networks Robust Against Diverse Image Corruptions",
+  "cr_years": [
+   "2020"
+  ],
+  "cr_first_author": "rusak",
+  "cr_container": "Lecture Notes in Computer Science",
+  "title_sim": 1.0,
+  "ok": {
+   "title": true,
+   "year": true,
+   "first_author": true
+  },
+  "status": "MATCH"
+ },
+ {
+  "key": "tian2018ave",
+  "bib_title": "Audio-Visual Event Localization in Unconstrained Videos",
+  "bib_year": "2018",
+  "bib_doi": "10.1007/978-3-030-01216-8_16",
+  "bib_first_author": "tian",
+  "cr_doi": "10.1007/978-3-030-01216-8_16",
+  "cr_title": "Audio-Visual Event Localization in Unconstrained Videos",
+  "cr_years": [
+   "2018"
+  ],
+  "cr_first_author": "tian",
+  "cr_container": "Lecture Notes in Computer Science",
+  "title_sim": 1.0,
+  "ok": {
+   "title": true,
+   "year": true,
+   "first_author": true
+  },
+  "status": "MATCH"
+ },
+ {
+  "key": "wang2020gblend",
+  "bib_title": "What Makes Training Multi-Modal Classification Networks Hard?",
+  "bib_year": "2020",
+  "bib_doi": "10.1109/CVPR42600.2020.01271",
+  "bib_first_author": "wang",
+  "cr_doi": "10.1109/cvpr42600.2020.01271",
+  "cr_title": "What Makes Training Multi-Modal Classification Networks Hard?",
+  "cr_years": [
+   "2020"
+  ],
+  "cr_first_author": "wang",
+  "cr_container": "2020 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+  "title_sim": 1.0,
+  "ok": {
+   "title": true,
+   "year": true,
+   "first_author": true
+  },
+  "status": "MATCH"
+ },
+ {
+  "key": "liang2021multibench",
+  "bib_title": "{MultiBench}: Multiscale Benchmarks for Multimodal Representation Learning",
+  "bib_year": "2021",
+  "bib_doi": "",
+  "bib_first_author": "liang",
+  "cr_doi": "10.1186/s12864-026-12945-y",
+  "cr_title": "Spatially multimodal and multiscale network for representation learning from spatial multi-omics",
+  "cr_years": [
+   "2026"
+  ],
+  "cr_first_author": "zhang",
+  "cr_container": "BMC Genomics",
+  "title_sim": 0.587,
+  "ok": {
+   "title": false,
+   "year": false,
+   "first_author": false
+  },
+  "status": "PARTIAL"
+ },
+ {
+  "key": "madry2018pgd",
+  "bib_title": "Towards Deep Learning Models Resistant to Adversarial Attacks",
+  "bib_year": "2018",
+  "bib_doi": "",
+  "bib_first_author": "madry",
+  "cr_doi": "10.17918/00000565",
+  "cr_title": "Adversarial attacks and robustness in deep learning models and applications",
+  "cr_years": [],
+  "cr_first_author": "alparslan",
+  "cr_container": "",
+  "title_sim": 0.5,
+  "ok": {
+   "title": false,
+   "year": null,
+   "first_author": false
+  },
+  "status": "PARTIAL"
+ },
+ {
+  "key": "ganin2015grl",
+  "bib_title": "Unsupervised Domain Adaptation by Backpropagation",
+  "bib_year": "2015",
+  "bib_doi": "",
+  "bib_first_author": "ganin",
+  "cr_doi": "10.32657/10356/158401",
+  "cr_title": "Unsupervised domain adaptation for LiDAR segmentation",
+  "cr_years": [],
+  "cr_first_author": "kong",
+  "cr_container": "",
+  "title_sim": 0.784,
+  "ok": {
+   "title": false,
+   "year": null,
+   "first_author": false
+  },
+  "status": "PARTIAL"
+ },
+ {
+  "key": "holm1979",
+  "bib_title": "A Simple Sequentially Rejective Multiple Test Procedure",
+  "bib_year": "1979",
+  "bib_doi": "",
+  "bib_first_author": "holm",
+  "cr_doi": "10.2307/2531823",
+  "cr_title": "An Improved Sequentially Rejective Bonferroni Test Procedure",
+  "cr_years": [
+   "1987"
+  ],
+  "cr_first_author": "holland",
+  "cr_container": "Biometrics",
+  "title_sim": 0.8,
+  "ok": {
+   "title": false,
+   "year": false,
+   "first_author": false
+  },
+  "status": "PARTIAL"
+ },
+ {
+  "key": "dror2018hitchhiker",
+  "bib_title": "The Hitchhiker's Guide to Testing Statistical Significance in Natural Language Processing",
+  "bib_year": "2018",
+  "bib_doi": "10.18653/v1/P18-1128",
+  "bib_first_author": "dror",
+  "cr_doi": "10.18653/v1/p18-1128",
+  "cr_title": "The Hitchhiker’s Guide to Testing Statistical Significance in Natural Language Processing",
+  "cr_years": [
+   "2018"
+  ],
+  "cr_first_author": "dror",
+  "cr_container": "Proceedings of the 56th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+  "title_sim": 0.994,
+  "ok": {
+   "title": true,
+   "year": true,
+   "first_author": true
+  },
+  "status": "MATCH"
+ },
+ {
+  "key": "bouthillier2021variance",
+  "bib_title": "Accounting for Variance in Machine Learning Benchmarks",
+  "bib_year": "2021",
+  "bib_doi": "",
+  "bib_first_author": "bouthillier",
+  "cr_doi": "10.1515/9780691284309-010",
+  "cr_title": "7 Replication in machine learning",
+  "cr_years": [
+   "2026"
+  ],
+  "cr_first_author": "",
+  "cr_container": "The Emerging Science of Machine Learning Benchmarks",
+  "title_sim": 0.552,
+  "ok": {
+   "title": false,
+   "year": false,
+   "first_author": null
+  },
+  "status": "PARTIAL"
+ },
+ {
+  "key": "he2016resnet",
+  "bib_title": "Deep Residual Learning for Image Recognition",
+  "bib_year": "2016",
+  "bib_doi": "10.1109/CVPR.2016.90",
+  "bib_first_author": "he",
+  "cr_doi": "10.1109/cvpr.2016.90",
+  "cr_title": "Deep Residual Learning for Image Recognition",
+  "cr_years": [
+   "2016"
+  ],
+  "cr_first_author": "he",
+  "cr_container": "2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)",
+  "title_sim": 1.0,
+  "ok": {
+   "title": true,
+   "year": true,
+   "first_author": true
+  },
+  "status": "MATCH"
+ },
+ {
+  "key": "vaswani2017attention",
+  "bib_title": "Attention is All You Need",
+  "bib_year": "2017",
+  "bib_doi": "",
+  "bib_first_author": "vaswani",
+  "cr_doi": "10.65215/r5bs2d54",
+  "cr_title": "Attention Is All You Need",
+  "cr_years": [
+   "2025"
+  ],
+  "cr_first_author": "vaswani",
+  "cr_container": "",
+  "title_sim": 1.0,
+  "ok": {
+   "title": true,
+   "year": false,
+   "first_author": true
+  },
+  "status": "PARTIAL"
+ },
+ {
+  "key": "chen2020vggsound",
+  "bib_title": "{VGGSound}: A Large-scale Audio-Visual Dataset",
+  "bib_year": "2020",
+  "bib_doi": "10.1109/ICASSP40776.2020.9053174",
+  "bib_first_author": "chen",
+  "cr_doi": "10.1109/icassp40776.2020.9053174",
+  "cr_title": "Vggsound: A Large-Scale Audio-Visual Dataset",
+  "cr_years": [
+   "2020"
+  ],
+  "cr_first_author": "chen",
+  "cr_container": "ICASSP 2020 - 2020 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)",
+  "title_sim": 1.0,
+  "ok": {
+   "title": true,
+   "year": true,
+   "first_author": true
+  },
+  "status": "MATCH"
+ },
+ {
+  "key": "perez2019mfas",
+  "bib_title": "{MFAS}: Multimodal Fusion Architecture Search",
+  "bib_year": "2019",
+  "bib_doi": "",
+  "bib_first_author": "perez-rua",
+  "cr_doi": "10.1109/cvpr.2019.00713",
+  "cr_title": "MFAS: Multimodal Fusion Architecture Search",
+  "cr_years": [
+   "2019"
+  ],
+  "cr_first_author": "perez-rua",
+  "cr_container": "2019 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+  "title_sim": 1.0,
+  "ok": {
+   "title": true,
+   "year": true,
+   "first_author": true
+  },
+  "status": "MATCH"
+ }
+]

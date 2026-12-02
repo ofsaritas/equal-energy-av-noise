@@ -1,0 +1,313 @@
+% BU DOSYA ÜRETİLDİ: kod/sipn/build_paper.py (main_template.tex). Elle düzenlemeyin.
+% Signal Processing (Elsevier), VSI: Benef. Noise Processing. Son gönderim: 15 Aralık 2026.
+% KURAL: her sonuç sayısı Ellipsis ile result/ dosyalarından hesaplanır (kod/sipn/build_paper.py); atıflar okunmuş kaynaklardan.
+\documentclass[preprint,12pt]{elsarticle}
+\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref}
+\usepackage{setspace}
+\journal{Signal Processing}
+\doublespacing % dergi kuralı: tek sütun, çift aralık, en çok 30 sayfa
+\sloppy
+
+\begin{document}
+\begin{frontmatter}
+\title{Does beneficial noise need to be learned? An equal-energy study of input noise in audio-visual fusion}
+\author[1]{{\"O}mer Faruk Sar{\i}ta{\c s}\corref{cor1}}
+\ead{omer@kayseri.edu.tr}
+\ead[url]{https://orcid.org/0000-0003-2383-3059}
+\cortext[cor1]{Corresponding author.}
+\address[1]{Department of Computer Engineering, Kayseri University, Kayseri 38280, Turkey}
+
+\begin{abstract}
+Beneficial (positive-incentive) noise is often produced by learned generators, but a gain over a noise-free baseline cannot tell whether it comes from learning the noise or from adding it.
+We study this for audio-visual classification with an equal-energy protocol, in which learned and random input noise have approximately the same expected energy, so that learning only decides where in frequency and modality the noise goes.
+We compare 22 methods on AV-MNIST, CREMA-D and AVE with five seeds, and on VGGSound-30 under a reduced protocol, with twelve corrupted test conditions, and test an adaptation of variational positive-incentive noise (VPN).
+Input noise of random level raises the mean accuracy over the corrupted conditions, over late fusion without noise, from 34.0 to 53.0, 50.4 to 61.9, 51.5 to 56.0 and 43.8 to 51.0\,\% on the four datasets.
+An allocation learned to minimise the training loss does not beat random noise of equal energy: it moves the noise out of the lowest frequency band, which holds 94.6--99.5\,\% of the signal power.
+Min-max allocation was not distinguishable from a fixed rule; in a ten-seed re-test of seven methods at exactly equal energy, a sensitivity-aware allocation (SAEEN) beat white noise only on AV-MNIST and never beat random-spectrum noise.
+In the authors' own VPN settings, the generator's noise stayed at 0.06--1.45\,\% of the input, without gain; at equal energy, our adaptation's learned shape did not beat random noise on three datasets.
+Adding input noise matters; we found no gain from learning it that survives correction.
+\end{abstract}
+
+\begin{keyword}
+Beneficial noise \sep Positive-incentive noise \sep Multimodal fusion \sep Noise augmentation \sep Robustness \sep Frequency analysis
+\end{keyword}
+\end{frontmatter}
+
+\section{Introduction}\label{sec:intro}
+Multimodal systems fuse signals from complementary sensors, but in deployment one modality is frequently noisy, degraded or missing.
+Noise is usually treated as a nuisance.
+The theory of positive-incentive noise ($\pi$-noise) argues that some noise is beneficial: noise that reduces the entropy of a task helps it, and even simple random noise can be of this kind~\cite{li2022pi}.
+A variational formulation trains a neural generator to produce such noise~\cite{zhang2023vpn}, and recent work places learned or structured noise in vision-language alignment~\cite{huang2025pini}, in the fine-tuning of multimodal language models~\cite{zhu2026mung}, in robust fusion under cross-modal conflict~\cite{zhu2026brmf}, in federated perception~\cite{liu2026fedvpn}, in load monitoring from electrical signals~\cite{tian2026nilm} and in curvature-aware optimisation~\cite{wu2026gani}.
+
+Many of these works compare the proposed noise with a model without noise.
+Such a comparison cannot say whether the gain comes from \emph{learning} the noise or from \emph{adding} noise.
+Among twelve recent works whose experimental sections we examined, one compares its learned noise with plain Gaussian noise, without a variance estimate~\cite{zhu2026mung}, and we found none that reports giving learned and random noise the same energy.
+The VPN paper itself includes a comparison with random Gaussian noise on a subset of the pixels~\cite{zhang2023vpn}, again without describing any matching of energy.
+
+This paper asks one question: \emph{does learning the noise gain anything over adding random noise of the same energy?}
+We study it for noise added to the input signals of audio-visual classifiers, where energy and frequency content can be controlled (exactly, in a re-test), and we ask where the noise should be injected, what a learned generator does with a fixed budget, why, and what remains if one modality is missing.
+The contributions are:
+\begin{enumerate}
+\item an equal-energy protocol for input noise, with learned (loss-minimising and min-max) allocations over frequency bands and modalities, fixed-rule controls and random noise of the same energy;
+\item a controlled comparison of 22 methods under one protocol (approximately equal energy) on three datasets and twelve corrupted conditions, six of types unseen in training, with a reduced check on a fourth, larger dataset;
+\item a test of a variational $\pi$-noise generator, in its free-energy form and in an equal-energy form, against matched random noise, under a plan written before the results;
+\item an analysis of the spectral structure of the data that is consistent with what the generators learn, a parameter-free rule derived from it, and a diagnosis, confirmed by an intervention, of the failure under modality removal;
+\item a re-test at exactly equal energy, with ten seeds and a rule fixed before the runs, of a sensitivity-aware allocation (SAEEN) against random and signal-power allocations on three datasets.
+\end{enumerate}
+Most results on learning are negative, and they are reported as such.
+
+\section{Related work}\label{sec:related}
+\paragraph{Positive-incentive noise.}
+Li~\cite{li2022pi} defines $\pi$-noise through the task entropy.
+VPN~\cite{zhang2023vpn} optimises a variational bound with a generator of zero-mean Gaussian noise added to the input, whose diagonal covariance depends on the sample and, in training, on the label, and evaluates it on image classification.
+As an ablation it adds standard Gaussian noise to 10\,\% of randomly chosen pixels.
+In multimodal settings, learned noise generators have been used for vision-language alignment~\cite{huang2025pini} and for fine-tuning multimodal language models~\cite{zhu2026mung}.
+FedVPN~\cite{liu2026fedvpn} uses learned noise for federated multi-UAV perception, with baselines without noise and with a common VPN but without plain random noise.
+BRMF~\cite{zhu2026brmf} treats imbalance and cross-modal conflict as beneficial perturbations, NILM-LIAN~\cite{tian2026nilm} calls the transient high-frequency wavelet component of electrical signals ``beneficial noise'' without adding noise, and GANI~\cite{wu2026gani} injects curvature-guided noise into the optimisation.
+
+\paragraph{Noise as regularisation and augmentation.}
+Training with small input noise is equivalent to a Tikhonov-type regulariser for a sum-of-squares error~\cite{bishop1995noise}, and dropout is the best-known noise-based regulariser~\cite{srivastava2014dropout}.
+For unimodal robustness, Gaussian noise augmentation with a tuned level generalises to unseen corruptions and adversarial noise improves it further~\cite{rusak2020simple}, while Gaussian augmentation and adversarial training help against high-frequency but can hurt against low-frequency corruptions~\cite{yin2019fourier}.
+Our twelve test conditions follow the idea of corruption benchmarks~\cite{hendrycks2019benchmarking}.
+Random-level Gaussian input noise is therefore not new; what we add is a controlled multimodal test of whether such noise should be learned.
+
+\paragraph{Multimodal imbalance and missing modalities.}
+ModDrop drops input channels in training to reduce sensitivity to missing channels~\cite{neverova2016moddrop}.
+Jointly trained multimodal networks overfit at different rates per modality~\cite{wang2020gblend}; OGM-GE modulates the gradients of each modality and adds gradient noise~\cite{peng2022ogm}, TEMPO rebalances the learning pressure~\cite{zhao2026tempo}, and a Gaussian-noise optimiser has been reported to help in an ablation~\cite{xu2027cogload}.
+MultiBench lists robustness to noisy or missing modalities among its evaluation axes~\cite{liang2021multibench}.
+Multimodal Transformers are not inherently robust to a missing modality~\cite{ma2022missing}, and RAFT applies adversarial training in a fusion Transformer under missing-data patterns~\cite{wang2025raft}.
+
+\section{Methods}\label{sec:methods}
+% Bu bölüm kod/sipn/*.py'den yazıldı.
+\subsection{Fusion architectures}
+All methods share the modality encoders.
+\emph{Late fusion} concatenates the globally pooled outputs of the two encoders and applies a linear classifier.
+On AV-MNIST the encoders are small convolutional networks with 64 channels; on the other datasets each is a ResNet-18~\cite{he2016resnet}, with the image branch initialised from ImageNet weights and the audio branch trained from scratch.
+\emph{Attention fusion} turns the feature maps before pooling into tokens, which pass with a \texttt{[CLS]} token through a small pre-LN Transformer encoder (2 layers, 4 heads, width 128~\cite{vaswani2017attention}) trained from scratch.
+Linear probes on detached unimodal features are used only as diagnostics.
+All noise-on-input methods use attention fusion.
+
+\subsection{Equal-energy input noise}\label{sec:eq}
+Let $x$ be the input of one modality, and let the $\mathrm{rfft2}$ grid be split into $K=4$ radial bands, band $k$ holding $n_k$ coefficients, $N=\sum_k n_k$.
+For each sample a level is drawn as $s \sim U(0,\sigma_{\max})$ with $\sigma_{\max}=1$ and the noisy input is
+\begin{equation}
+\tilde{x} = \mathcal{F}^{-1}\!\left(\mathcal{F}(x) + s\, r_{k(\omega)}\, \mathrm{rms}(x)\, \varepsilon_\omega\right),\qquad r_k = \sqrt{\pi_k N / n_k},
+\end{equation}
+where $\varepsilon_\omega$ is unit-variance complex Gaussian noise and $\pi$ is a distribution over the bands.
+Since $\sum_k n_k r_k^2 = N$, every $\pi$ gives the same expected energy as white noise of standard deviation $s\,\mathrm{rms}(x)$ (approximately, because the DC and Nyquist coefficients are real).
+A learned $\pi$ therefore decides only \emph{where} the energy goes.
+Random white noise of random level, \texttt{in\_rand}, is the reference.
+
+\paragraph{Learned allocations.}
+In \texttt{in\_min}, $\pi=\mathrm{softmax}(g(\mathrm{GAP}(x)))$, with $g$ a two-layer network initialised at white noise ($\pi_k=n_k/N$), trained to \emph{minimise} the cross-entropy.
+In \texttt{in\_max}, the logits of the same generator pass through gradient reversal~\cite{ganin2015grl}, so that it \emph{maximises} the loss, and $\pi=(1-\lambda)\,\mathrm{softmax}(\cdot)+\lambda\,n/N$ with $\lambda=0.5$ (fixed in advance) prevents collapse on one band.
+\texttt{in\_max\_xm} adds a learned min-max budget between the modalities: the energy of modality $m$ is multiplied by $\beta_m=2[(1-\lambda)\,\mathrm{softmax}(z)_m+\lambda/2]$, so that $\beta_{\mathrm{img}}+\beta_{\mathrm{aud}}=2$.
+
+\paragraph{Fixed-rule controls.}
+With the same $\lambda$ and without any generator, \texttt{in\_fix\_low} puts the free energy in the lowest band, \texttt{in\_fix\_xm} adds the fixed $\beta$ that \texttt{in\_max\_xm} reached in its training log, and \texttt{in\_spec} sets $\pi_k$ proportional to the power of the sample in band $k$.
+
+\subsection{Variational \texorpdfstring{$\pi$}{pi}-noise generator}\label{sec:vpn}
+The allocations above restrict the form of the noise.
+We therefore also adapted VPN~\cite{zhang2023vpn}, following the authors' public code (\url{https://github.com/hyzhang98/VPN}, read on 1 December 2026).
+Per modality, a generator with three fully connected layers ($d$--1024--1024--$d$) receives $x + 0.01\,y/(C-1)$, and its absolute output is the standard deviation of zero-mean Gaussian noise added to $x$; the loss is the cross-entropy on the noisy input (details in the supplementary material).
+
+We compare four trainings on the attention-fusion network: \texttt{vpn} (energy decided by the generator); \texttt{vpn\_eq}, our equal-energy control, with the output of the same generator rescaled so that the noise rms is $s\,\mathrm{rms}(x)$, $s\sim U(0,1)$; \texttt{rand}, white noise with rms $s\,\mathrm{rms}(x)$ (the same training as \texttt{in\_rand}); and \texttt{vpn\_match}, white noise whose standard deviation equals, epoch by epoch, the mean noise rms of the \texttt{vpn} run of the same seed.
+Each is tested with the noise off and on (for \texttt{vpn} and \texttt{vpn\_eq}, as in VPN, noise is generated for every candidate class).
+Because this adaptation did not use the authors' training setting, we also ran VPN in it on Fashion-MNIST and CIFAR-10, with a three-layer network and ResNet-18 and five seeds: the defaults of their code (SGD, learning rate 0.1, momentum 0.9, weight decay $5\times10^{-4}$, cosine schedule, batch 256, 200 epochs; setting A) and the learning rate and epochs given in their text (setting B).
+The methods are no noise, \texttt{randpix} (their random baseline: standard Gaussian noise on 10\,\% of the pixels), \texttt{vpn}, and \texttt{match} (isotropic Gaussian noise with the epoch-wise rms of the same-seed \texttt{vpn} run); the plan preceded the runs (supplementary material).
+
+Our adaptation departs from the original: two modalities with one generator each, our encoders, optimiser and schedule, and a generator learning rate chosen per dataset and variant from the validation accuracy of seed 0 only (the random controls are not tuned).
+
+The plan, with its decision rule, preceded the results; three amendments made before the confirmatory runs are in the supplementary material.
+
+\subsection{Random-spectrum noise}\label{sec:rsn}
+Section~\ref{sec:why} shows that a network trained with white noise remains sensitive in the lowest band.
+\texttt{in\_rsn} therefore randomises the \emph{colour} of the noise as well as its level: for every sample $\pi\sim\mathrm{Dirichlet}(\mathbf{1}_4)$, with the energy unchanged.
+\texttt{in\_rwn} applies the same idea to the ten sub-bands of a three-level orthonormal Haar wavelet transform.
+Neither has a parameter that is learned or tuned.
+They were designed after the allocation results were known; their hypotheses and comparisons were fixed before they were run.
+
+\subsection{Exact-energy re-test and sensitivity-aware allocation}\label{sec:exact}
+The protocol of Section~\ref{sec:eq} matches the energy only approximately: noise is added to the rfft2 coefficients without Hermitian symmetry.
+Measured on 4\,096 synthetic uniform-random inputs of the sizes of the AV-MNIST and CREMA-D inputs with $s=1$, the ratio of noise energy to target was 0.88--0.97 for the AV-MNIST image size (0.65--1.14 per sample; lowest for allocations concentrated in the lowest band) and 0.97--1.00 for the other sizes measured; AVE and VGGSound-30 sizes were not measured.
+This shows how the protocol can deviate; it is not the realised energy of each earlier training run.
+All other sections use that protocol.
+We therefore re-tested the central question with an exact one: $\delta=s\,\mathrm{rms}(x)\sqrt{\beta_m}\sum_k\sqrt{\pi_k}\,u_k$, with $u_k$ real white noise filtered to band $k$ and normalised to unit rms.
+The bands have disjoint DFT support, so the $u_k$ are orthogonal (Parseval) and $\mathrm{rms}(\delta)=s\,\mathrm{rms}(x)\sqrt{\beta_m}$ for any $\pi$ summing to one (checked in unit tests and in every training log); $\beta_m=1$ throughout this re-test.
+\emph{SAEEN} places the energy where the trained network is sensitive.
+After a warm-up of 10\,\% of the epochs, the loss increase $S_{m,k}$ caused by noise confined to band $k$ of modality $m$ is measured at strengths 0.25, 0.5 and 0.75 on a fixed random subset of 2\,048 training samples (evaluation mode, no weight update), and $\pi_m=(1-\alpha)\pi_{\mathrm{white}}+\alpha\,p_m$ with $p_{m,k}\propto\max(S_{m,k},0)+10^{-4}$ and $\alpha=0.5$, fixed in advance.
+\texttt{saeen\_static} measures once, \texttt{saeen\_dynamic} every five epochs with an exponential average (0.9).
+Controls with the same energy and training are \texttt{ex\_rand} (white), \texttt{ex\_rsn} (Dirichlet shares), \texttt{ex\_spec} (shares proportional to the band power of the sample), \texttt{ex\_low} (half of the energy in the lowest band) and \texttt{saeen\_shuffle} (sensitivities permuted across bands).
+Network, optimiser and epochs are those of the main experiments; seeds 200--209.
+The six paired comparisons per dataset (\texttt{saeen\_static} and \texttt{saeen\_dynamic} against \texttt{ex\_rand}, \texttt{ex\_rsn} and \texttt{ex\_spec}, Holm) and the rule that SAEEN counts as a contribution only if it beats \texttt{ex\_rand} and \texttt{ex\_rsn} after correction on at least two datasets, with at most one point of clean accuracy lost, were fixed before the runs (supplementary material).
+
+\subsection{Other injection sites}
+To place input noise in context, the same protocol includes feature noise (fixed, or learned with a Kullback--Leibler prior), modality dropout, re-implementations of OGM-GE and TEMPO, attention-weight dropout and attention-logit noise, and fixed-level or KL-prior input noise; the KL-prior methods are \emph{not} implementations of VPN.
+Except in Section~\ref{sec:vpn}, all noise, dropout and masking are off at inference.
+A table relating the method names to the code is in the supplementary material.
+
+\section{Experimental setup}\label{sec:setup}
+\paragraph{Datasets.}
+AV-MNIST~\cite{vielzeuf2018centralnet,perez2019mfas} pairs a $28\times28$ image with a $112\times112$ audio spectrogram (10 classes); the first 55\,000 training samples are used for training, the rest for validation, and the official test set for testing.
+CREMA-D~\cite{cao2014crema} (6 emotions) is split into 6\,029 training, 669 validation (a random 10\,\% of the training list) and 744 test clips, a split that is not speaker-independent (all 91 actors appear in all three parts); we use the middle video frame at evaluation and a $257\times188$ log-spectrogram.
+AVE~\cite{tian2018ave} (28 categories) is used for clip-level classification with the official split lists; 45 videos that occur in several entries (91 entries) are removed, leaving 3\,268 training, 390 validation and 394 test clips.
+Its input is the log-spectrogram of the central 3 seconds and three frames of that window at $224\times224$; the annotated event times are not used.
+VGGSound-30 is the subset of VGGSound~\cite{chen2020vggsound} formed by the 30 classes with most clips in the official list (chosen before any training), prepared like AVE with the official train/test split; one of the 20 archives of the copy used is corrupt and excluded, leaving 25\,783 training, 2\,864 validation (a random 10\,\%) and 1\,427 test clips.
+On VGGSound-30 validation accuracy is far above test accuracy (83\,\% against 60\,\% for \texttt{in\_rand}); we did not investigate the reason, and validation is used only to select the epoch.
+\paragraph{Training.}
+AV-MNIST: Adam, learning rate $10^{-3}$, batch 128, 30 epochs.
+CREMA-D and AVE: SGD with momentum 0.9, learning rate $10^{-3}$, weight decay $10^{-4}$, batch 64, 50 epochs, learning rate divided by 10 at epoch 35; AVE was not tuned.
+VGGSound-30 uses a reduced protocol: nine methods, three seeds, 12 epochs with the step at epoch 8.
+The model with the best validation accuracy is tested once.
+The learned-noise methods that use a modality-dominance ratio compute it from unlabelled confidence scores, because a label-based ratio leaked labels into the noise in our first experiments.
+\paragraph{Re-implemented baselines.}
+OGM-GE follows the authors' training script in our networks, and for TEMPO only the forward attenuation is implemented (assumed base rate 0.2); neither should be read as a result of the original method.
+\paragraph{Corrupted test conditions.}
+Gaussian noise of standard deviation 0.3 and 0.5 on image or audio (four conditions); zeroing one modality (two); Gaussian blur of the image with $\sigma=1$ and $2$ pixels at 28-pixel width, scaled with width (two); and pink ($1/f$) noise of standard deviation 0.3 and 0.5 on image or audio (four).
+The \emph{corruption mean} is the mean accuracy over the twelve conditions.
+The blur and pink-noise conditions (\emph{unseen}) are not used in training by any method.
+\paragraph{Further tests.}
+For single-band sensitivity, noise with the energy of white noise of standard deviation $\mathrm{rms}(x)$ is placed in one radial band of one modality at test time (three seeds).
+For the study of modality removal, selected methods were trained again with one additional operation: with probability 0.15 (fixed in advance) the input of one randomly chosen modality is set to zero.
+\paragraph{Statistics.}
+We report means and sample standard deviations, and compare methods by seed-paired differences with 95\,\% $t$ intervals, paired $t$-tests and Holm's correction~\cite{holm1979} within pre-specified families, one family per dataset: the main comparisons (30 tests; 10 on VGGSound-30, where fewer methods were run), the random-spectrum comparisons (8) and the VPN comparisons (11).
+The modality-removal analysis is exploratory, with its own family of 45 tests.
+With five seeds (three on VGGSound-30) the tests have low power~\cite{bouthillier2021variance,dror2018hitchhiker}; a non-significant difference is not evidence of equality.
+Experiments ran on one NVIDIA L40S GPU with PyTorch 2.5.1.
+Optional switches were added to the training code while experiments were running, so the source hashes stored with the results are not identical across runs.
+
+\section{Results}\label{sec:results}
+\subsection{Where is the noise injected?}\label{sec:where}
+The supplementary material gives clean accuracy and the corruption mean for all methods, with the full breakdown.
+Clean accuracy depends little on the injection site on AV-MNIST (all 22 methods between 69.90--72.67\,\%) and on VGGSound-30 (57.88--60.17\,\%).
+On CREMA-D, attention fusion without input noise (65.65--67.63\,\%) is below late fusion (71.29--72.34\,\%), and random-level input noise recovers it (74.09\,\%).
+On AVE, input noise lowers clean accuracy (\texttt{in\_rand} minus late fusion without noise $-4.57$ points, CI $[-7.12, -2.02]$, adjusted $p=0.214$).
+
+The corruption mean differs far more.
+\texttt{in\_rand} exceeds late fusion without noise by $+19.02$, $+11.47$, $+4.53$ and $+7.21$ points on the four datasets, and attention fusion without noise by $+10.38$, $+7.45$, $+3.29$ and $+1.84$ points (adjusted $p=0.008$, $0.037$, $0.281$, $0.317$); the last two gains are small and not significant after correction (supplementary material).
+The gain of \texttt{in\_rand} is not limited to Gaussian noise: on the unseen conditions it reaches 50.11, 63.37 and 53.98\,\%, against 35.69--37.70, 53.55--56.39 and 49.14--51.05\,\% for late-fusion methods.
+
+\subsection{Learned versus random noise at equal energy}\label{sec:learned}
+The key paired comparisons are in the supplementary material.
+The allocation that minimises the loss, \texttt{in\_min}, does not beat random noise.
+On AV-MNIST random noise is better by $+5.85$ points (CI $[+3.22, +8.48]$, adjusted $p=0.084$); on CREMA-D, AVE and VGGSound-30 the difference is $+0.79$, $+0.66$ and $+0.18$, not distinguishable from zero.
+The generator moves the noise away from the low frequencies (supplementary material).
+At the end of training its relative amplitudes over the four bands (white noise $=1$) are, for image and audio, (0.00, 0.00, 0.01, 2.45) and (0.00, 0.37, 1.18, 0.01) on AV-MNIST, (0.34, 0.44, 1.35, 0.78) and (0.03, 0.76, 0.91, 0.09) on CREMA-D, and (0.19, 0.29, 1.41, 0.62) and (0.36, 1.03, 0.83, 1.06) on AVE.
+
+Maximising the loss avoids this.
+\texttt{in\_max\_xm} has a corruption mean of 56.16\,\% on AV-MNIST against 53.01\,\% for random noise, $+3.15$ points (CI $[+1.08, +5.23]$), which does not survive correction (adjusted $p=0.283$); on the other datasets the difference is $+0.05$, $+0.87$ and $-0.30$.
+The min-max solutions lie on or near the boundary of their constraint set.
+On AV-MNIST, \texttt{in\_max} puts the largest share it can into the lowest band of both modalities (2.43, 0.71, 0.71, 0.71; 2.36, 0.71, 0.71, 0.71), and the modality budget of \texttt{in\_max\_xm} ends at (1.50, 0.50), the extreme that $\lambda$ allows.
+Consistently, the same allocations can be set by hand.
+\texttt{in\_max\_xm} is not distinguishable from the fixed rule with the same budget, \texttt{in\_fix\_xm}: $+0.31$ (CI $[-0.24, +0.87]$) on AV-MNIST, $-0.02$ (CI $[-2.42, +2.37]$) on CREMA-D and $+1.25$ (CI $[-2.55, +5.05]$) on AVE.
+Nor is it significantly above \texttt{in\_fix\_low} or \texttt{in\_spec} (smallest adjusted $p=0.150$ and 0.718).
+
+Equalising the energy matters: the KL-prior input noise (\texttt{in\_kl}) ends training below the mean level of the random baseline (0.5) in every band, and \texttt{in\_min} exceeds it by $+3.32$ and $+5.88$ points on AV-MNIST and CREMA-D (not on AVE, $-0.33$), so a comparison without energy control mixes the two effects.
+
+\subsection{Sensitivity-aware allocation at exact equal energy}\label{sec:exactres}
+Table~\ref{tab:exact} gives the results of the re-test of Section~\ref{sec:exact}.
+Against white noise of equal energy, SAEEN gains $+2.26$ (static) and $+2.02$ (dynamic) points in the corruption mean on AV-MNIST (adjusted $p=0.001$ and $0.001$) and $+0.10$ to $+0.66$ points on AVE and CREMA-D, where no interval excludes zero.
+Against random-spectrum noise it is not better on any dataset: the differences lie between $-0.26 to +0.21$ points, and equivalence within $\pm1$ point is supported (unadjusted $p$ of the two one-sided tests below 0.05) on AV-MNIST ($p=0.018$ and $0.023$) and AVE ($0.043$ and $0.030$) but not on CREMA-D ($0.062$ and $0.064$).
+By the rule fixed beforehand, SAEEN passes on 0 and 0 of the three datasets (static and dynamic), so it is not a contribution; the smallest adjusted $p$ against \texttt{ex\_rsn} is 1.00.
+On AV-MNIST, random-spectrum noise itself gains $+2.10$ points over white noise (exploratory, raw $p=0.001$), as much as SAEEN, so the gain there comes from randomising the spectrum and not from measuring sensitivity.
+Permuting the sensitivities does not change the result significantly ($+1.21$ points on AV-MNIST, raw $p=0.077$), so the data do not show that the order of the sensitivities matters.
+On AVE, \texttt{saeen\_static} loses $1.22$ points of clean accuracy against \texttt{ex\_rsn}, more than the tolerance.
+The signal-power rule is worse than white noise on all three datasets ($-7.40$, $-2.08$ and $-2.65$ points; raw $p<0.01$), whereas with the approximate protocol it was above it on AV-MNIST ($+1.41$ points, other seeds, so descriptive).
+In an exploratory contrast fixed before it was computed (supplementary material), the advantage of random-spectrum noise over white noise is larger under pink than under Gaussian corruptions, by $+1.82$, $+1.66$ and $+1.12$ points on AV-MNIST, AVE and CREMA-D (adjusted $p=0.050$, $0.006$, $0.073$), from the image and not the audio.
+The test sets were seen in earlier experiments, so these are benchmark results and not an independent confirmation, and the CREMA-D split is not speaker-independent.
+
+\begin{table}[t]
+\centering\footnotesize
+\resizebox{\textwidth}{!}{\input{tab_exact}}
+\caption{Exact-energy protocol (rms of the noise equal to $s\,\mathrm{rms}(x)$ for every sample; three datasets, seven methods): clean accuracy and corruption mean (\%), mean $\pm$ sample standard deviation over ten seeds (200--209). All paired tests are in the supplementary material.}\label{tab:exact}
+\end{table}
+
+\subsection{Variational \texorpdfstring{$\pi$}{pi}-noise}\label{sec:vpnres}
+The supplementary material tabulates the results of Section~\ref{sec:vpn} on AV-MNIST, AVE and CREMA-D.
+With free energy, the selected generators produced very little noise: between 0.05 and 4.3\,\% of the input rms at the selected epoch.
+Consistently, \texttt{vpn} is not distinguishable from training without noise or from \texttt{vpn\_match}, in clean accuracy or in the corruption mean, on any dataset (smallest adjusted $p=1.000$).
+By the pre-specified rule, the conclusion that the noise need not be learned is therefore not withdrawn.
+Such small amplitudes say little about larger ones (the outcome depends strongly on the generator learning rate; supplementary material), hence the authors' own setting below.
+
+In the authors' own training setting (Section~\ref{sec:vpn}; the supplementary material), the generator's noise at the last epoch was 0.06--1.45\,\% of the input rms (at least 1\,\% in 3 of the eight settings).
+\texttt{vpn} was not better than training without noise in any of the eight settings (largest difference $+0.26$ points, smallest adjusted $p=0.73$) and not better than \texttt{match} (largest $+0.47$, smallest adjusted $p=0.71$).
+The paper's own random baseline, with noise of 60--73\,\% of the input, changed accuracy significantly in 5 settings, upwards in 3 and downwards in 2: large random noise can help or hurt, whereas the learned noise gave no significant change.
+
+With the energy fixed, the comparison is informative about the learned shape.
+In the corruption mean, \texttt{vpn\_eq} minus \texttt{rand} is $-7.20$ on AV-MNIST (CI $[-8.50, -5.91]$, adjusted $p=0.001$), $+0.47$ on AVE (CI $[-1.41, +2.36]$) and $-0.03$ on CREMA-D (CI $[-2.63, +2.57]$): on no dataset does the learned shape exceed random noise.
+Over training without noise, random noise gains $+10.50$, $+4.09$ and $+7.49$ points (adjusted $p=0.002$, $0.093$, $0.022$).
+
+\subsection{Why does a loss-minimising allocation lose robustness?}\label{sec:why}
+In all four datasets and both modalities, 94.6--99.5\,\% of the signal power lies in the lowest band, which holds about 9--10\,\% of the coefficients; the two highest bands hold at most 1.8\,\% (supplementary material).
+Measured again on 384 random training inputs per dataset, after the preprocessing of the models and with the same four bands, the lowest band holds 93.3--99.2\,\% of the power including the mean level (DC) and 84.7--98.2\,\% without it, and DC is 55--88\,\% of the energy of the spectrograms (supplementary material); these are measurements of spectral density, not a causal result.
+Blur and pink noise are also low-frequency, with 64--95\,\% of their energy in the lowest band and at most 2.4\,\% in the highest, whereas Gaussian noise spreads in proportion to the number of coefficients.
+Noise that minimises the training loss can leave the signal intact by moving to bands that carry little of it; these are also bands that contain little of the energy of the unseen corruptions.
+
+The single-band test supports this reading (supplementary material).
+On AV-MNIST, image noise in the highest band costs \texttt{in\_min} 0.2 points, but noise in bands 2 and 1 costs 10.0 and 16.8 points; for \texttt{in\_rand} the three upper bands cost at most 0.7 points and the lowest 9.7; \texttt{in\_max\_xm}, which puts noise into the lowest band, loses 3.0 points there.
+On AVE, \texttt{in\_min} loses 49.4, 30.3, 1.8 and $-0.1$ points from the lowest to the highest image band, against 35.4, 13.3, 8.5 and 2.1 for \texttt{in\_rand}.
+Accordingly, on the unseen conditions \texttt{in\_min} is below \texttt{in\_rand} on all four datasets ($-3.56$ to $-0.53$ points), and \texttt{in\_max\_xm} above it ($+0.73$ to $+4.08$).
+This explanation is consistent with the measurements; the training interventions that separate DC from low-frequency structure were not complete at the time of writing, so it is untested by intervention.
+
+\subsection{A parameter-free alternative: random spectral colour}\label{sec:rsnres}
+The pre-specified hypotheses were that random-spectrum noise has a higher corruption mean than white noise (H1) and a lower sensitivity in the lowest band (H2).
+H1 is not confirmed: \texttt{in\_rsn} minus \texttt{in\_rand} is $+1.81$, $+0.06$, $+1.46$ and $+0.15$ points, with no interval excluding zero (the wavelet variant and the unseen conditions are in the supplementary material; smallest adjusted $p=0.562$).
+H2 is confirmed as measured: \texttt{in\_rsn} loses less than \texttt{in\_rand} to noise in the lowest band in all eight modality--dataset cases (supplementary material); this is based on three seeds without intervals.
+On AVE, where white noise costs clean accuracy, \texttt{in\_rsn} reaches 74.52\,\% against 72.79\,\% ($+1.73$ points, CI $[+0.91, +2.54]$, adjusted $p=0.034$).
+
+\subsection{Modality removal}\label{sec:removal}
+Removing a modality causes the largest failures in all datasets, for random and learned noise alike (image removed on AV-MNIST: 25.65\,\% without noise, 23.79\,\% with \texttt{in\_rand}).
+No method had zeroed the \emph{input} of a modality in training; zeroing it with probability 0.15 (fixed in advance) raises the accuracy under removal by 13--38 points, with no significant change in clean accuracy (differences $-1.72$ to $+0.86$ points, which does not exclude small losses), and \texttt{in\_rand} still exceeds no noise in the corruption mean on every dataset (supplementary material).
+The removal conditions are then no longer unseen, and the analysis is exploratory.
+
+\section{Discussion and limitations}\label{sec:discussion}
+\subsection{What the results say about learning the noise}
+None of the learned forms studied here (KL-prior, loss-minimising, min-max and VPN-style) showed a gain in the corruption mean over random noise that survives correction; the KL-prior noise and the VPN-style noise with free energy were not matched in energy and were weaker than the random noise.
+The loss-minimising allocation moved the noise where it disturbs little; the min-max allocation was not distinguishable from a fixed rule under the same constraint; and the VPN generator stayed at a very small amplitude, also in the authors' own training setting, without improving on no noise or on noise of the same rms; at fixed energy our adaptation did not improve on random noise.
+For the loss-minimising allocation, a plausible reading is that the training loss gives the generator no reason to disturb what the classifier uses, although such disturbance is what builds robustness.
+This is an interpretation, not something we have proved.
+At exactly equal energy, allocating the noise by measured sensitivity did not beat random-spectrum noise either (Section~\ref{sec:exactres}); the gain over white noise that it showed on AV-MNIST was matched by randomising the spectrum.
+The results agree with the view that random noise can already be beneficial~\cite{li2022pi}.
+They do \emph{not} show that learned noise cannot be beneficial: we tested the authors' generator in their setting only on two image datasets, and other generators, objectives, pretrained backbones or tasks may behave differently.
+
+\subsection{Implications}
+For audio-visual classifiers like these, inexpensive measures were effective: input noise with a random level, a random colour if low-frequency noise matters, and zeroing modalities at the input in training if they can be missing.
+For studies that propose learned noise, we suggest two controls: random noise with the same energy, and a fixed rule that obeys the same constraints.
+
+\subsection{Limitations}
+\emph{Data and evidence.} The datasets are small or moderately sized classification problems, and audio is processed as a spectrogram image.
+VGGSound-30 uses 30 of the classes of VGGSound, three seeds and 12 epochs; on AVE the central window may miss the annotated event and the test set has 394 clips.
+The test sets were used in earlier experiments of this study, so there is no independent external validation, and the CREMA-D split is not speaker-independent, so nothing is claimed for new speakers.
+Nothing is claimed for text, large pretrained encoders or generative tasks.
+\emph{Architecture and tuning.} Encoders are small or ResNet-18, the fusion Transformer is trained from scratch, and no method except the VPN generator learning rate was tuned.
+$\lambda=0.5$, $K=4$, $\sigma_{\max}=1$ and the Dirichlet parameter were fixed in advance, and the min-max result depends on $\lambda$ because its optimum is on the boundary.
+\emph{VPN.} Our re-implementation of the public code was run in the authors' settings (A: the defaults of the code; B: the text of the paper; everything else is ours) only for image classification with the fully connected generator and a held-out validation split, and our baselines differ from those reported in their paper (supplementary material); the multimodal results use an adaptation whose generator learning rate was chosen from one seed, and \texttt{vpn\_eq} is our own control.
+\emph{Exact-energy re-test.} It covers seven methods on three datasets; the other sections use the approximate protocol, which on synthetic inputs of the AV-MNIST image size delivered about 12\,\% less energy than the target for allocations concentrated in the lowest band; the realised energy of the earlier runs was not measured.
+\texttt{ex\_spec} behaves differently under the two protocols, for reasons we did not establish, and $\alpha=0.5$, the warm-up and the probe strengths of SAEEN were fixed and not tuned.
+\emph{Not reported.} Exact-energy runs on VGGSound-30, a grid over $\alpha$, joint audio-visual and waveform-level corruptions, further SAEEN variants (curriculum, cross-modal budget, DC and low-frequency interventions), a bilevel validation-guided variant and the external AVROBUSTBENCH benchmark were not completed or not run, and no conclusion is drawn from partial results.
+\emph{Statistics and corruptions.} Few seeds give low power; intervals should be read with the $p$ values.
+The corruption mean weights the twelve conditions equally, and Gaussian test noise belongs to the same family as the training noise of several methods; only blur and pink noise are unseen for all.
+
+\section{Conclusion}\label{sec:conclusion}
+We asked whether learning the noise gains anything over adding random noise of the same energy.
+For input noise in audio-visual classification we found that adding random-level noise gives most of the robustness, on two datasets by a wide margin over fusion without noise, and that learning where to put it did not give a gain that survives correction: loss-minimising generators move the noise away from where the signal is, min-max generators were not distinguishable from a fixed rule, and variational $\pi$-noise, in our adaptation and in the authors' own image setting, did not improve on random noise or on no noise.
+At exactly equal energy and with ten seeds, allocating noise by measured sensitivity did not beat random spectral colour on three datasets.
+A parameter-free rule with random spectral colour shifts the robustness towards low frequencies without a significant gain on average, and the collapse under modality removal is largely a train--test mismatch.
+Whether learned noise helps with pretrained backbones, in the original VPN setting extended to multimodal data, or with objectives that anticipate corruption, remains open.
+
+\section*{Declarations}
+\paragraph{Declaration of competing interest.}
+The author declares no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+\paragraph{Funding.}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+\paragraph{CRediT authorship contribution statement.}
+\"O{}mer Faruk Sar{\i}ta{\c s}: Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Visualization, Writing -- original draft, Writing -- review and editing.
+\paragraph{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process.}
+During the preparation of this work the author used Claude (Anthropic) to write and run the experiment and analysis code, to generate the tables and figures from the result files, to search for and verify bibliographic records, and to draft and revise the text of the manuscript.
+After using this tool, the author reviewed and edited the content as needed and takes full responsibility for the content of the publication.
+\paragraph{Data and code availability.}
+CREMA-D is publicly available~\cite{cao2014crema}. AVE~\cite{tian2018ave} was used from a public copy on Hugging Face (\texttt{UnFaZeD07/AVE-Dataset}, MIT licence according to its dataset card), and VGGSound~\cite{chen2020vggsound} from the Hugging Face copy \texttt{Loie/VGGSound} (Creative Commons Attribution 4.0 licence according to its dataset card; the copyright remains with the owners of the videos). AV-MNIST~\cite{vielzeuf2018centralnet,perez2019mfas} was obtained from the copy distributed with MultiBench~\cite{liang2021multibench} (the Google Drive archive \texttt{avmnist.tar.gz} linked from its repository); no licence is stated there. The code, the per-run results and the scripts that compute the tables, figures and the result values quoted in the text are available at \url{https://github.com/ofsaritas/equal-energy-av-noise}.
+
+\bibliographystyle{elsarticle-num}
+\bibliography{refs}
+\end{document}

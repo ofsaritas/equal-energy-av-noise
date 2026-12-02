@@ -1,0 +1,17 @@
+\begin{tabular}{@{}llccc@{}}
+\toprule
+A $-$ B & Outcome & AV-MNIST & AVE & CREMA-D \\
+\midrule
+\texttt{vpn} $-$ \texttt{no noise} & clean & $-0.09$ {\scriptsize $[-0.28, +0.09]$} (1.000) & $+0.00$ {\scriptsize $[-2.96, +2.96]$} (1.000) & $-1.29$ {\scriptsize $[-3.71, +1.13]$} (1.000) \\
+\texttt{vpn} $-$ \texttt{no noise} & corr. mean & $-0.41$ {\scriptsize $[-2.18, +1.36]$} (1.000) & $+0.01$ {\scriptsize $[-1.57, +1.60]$} (1.000) & $-0.51$ {\scriptsize $[-3.69, +2.66]$} (1.000) \\
+\texttt{vpn} $-$ \texttt{vpn\_match} & clean & $+0.12$ {\scriptsize $[-0.07, +0.30]$} (1.000) & $-0.81$ {\scriptsize $[-2.91, +1.28]$} (1.000) & $-0.27$ {\scriptsize $[-2.18, +1.64]$} (1.000) \\
+\texttt{vpn} $-$ \texttt{vpn\_match} & corr. mean & $-0.25$ {\scriptsize $[-1.61, +1.11]$} (1.000) & $-0.68$ {\scriptsize $[-3.37, +2.01]$} (1.000) & $+0.77$ {\scriptsize $[-1.62, +3.15]$} (1.000) \\
+\texttt{vpn\_eq} $-$ \texttt{rand} & clean & $-0.07$ {\scriptsize $[-0.43, +0.29]$} (1.000) & $+0.05$ {\scriptsize $[-3.63, +3.73]$} (1.000) & $-0.65$ {\scriptsize $[-3.86, +2.57]$} (1.000) \\
+\texttt{vpn\_eq} $-$ \texttt{rand} & corr. mean & $-7.20$ {\scriptsize $[-8.50, -5.91]$} (0.001) & $+0.47$ {\scriptsize $[-1.41, +2.36]$} (1.000) & $-0.03$ {\scriptsize $[-2.63, +2.57]$} (1.000) \\
+\texttt{rand} $-$ \texttt{no noise} & clean & $+0.46$ {\scriptsize $[-0.00, +0.93]$} (0.403) & $-0.66$ {\scriptsize $[-5.32, +4.00]$} (1.000) & $+5.89$ {\scriptsize $[+1.28, +10.50]$} (0.239) \\
+\texttt{rand} $-$ \texttt{no noise} & corr. mean & $+10.50$ {\scriptsize $[+8.27, +12.72]$} (0.002) & $+4.09$ {\scriptsize $[+1.74, +6.44]$} (0.093) & $+7.49$ {\scriptsize $[+4.58, +10.40]$} (0.022) \\
+\texttt{vpn} $-$ \texttt{no noise} & clean, noise on & $-0.10$ {\scriptsize $[-0.29, +0.10]$} (1.000) & $-0.15$ {\scriptsize $[-3.46, +3.16]$} (1.000) & $-0.83$ {\scriptsize $[-3.41, +1.75]$} (1.000) \\
+\texttt{vpn} $-$ \texttt{vpn\_match} & clean, noise on & $+0.11$ {\scriptsize $[-0.07, +0.30]$} (1.000) & $-0.96$ {\scriptsize $[-3.25, +1.32]$} (1.000) & $+0.19$ {\scriptsize $[-2.88, +3.25]$} (1.000) \\
+\texttt{vpn\_eq} $-$ \texttt{rand} & clean, noise on & $+0.67$ {\scriptsize $[+0.20, +1.15]$} (0.153) & $+1.68$ {\scriptsize $[-0.20, +3.55]$} (0.679) & $+0.70$ {\scriptsize $[-2.10, +3.50]$} (1.000) \\
+\bottomrule
+\end{tabular}

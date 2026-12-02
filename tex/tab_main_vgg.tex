@@ -1,0 +1,18 @@
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Method & Clean & Gaussian & Unseen & Removal & Mean \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Late fusion}} \\
+\texttt{none} & 59.17$\pm$0.45 & 51.91$\pm$0.29 & 45.10$\pm$0.28 & 23.78$\pm$2.98 & 43.82$\pm$0.64 \\
+\texttt{moddrop} & 58.63$\pm$0.28 & 52.81$\pm$0.39 & 46.38$\pm$0.63 & 26.45$\pm$9.37 & 45.20$\pm$1.63 \\
+\texttt{ogmge} & 57.88$\pm$0.61 & 51.83$\pm$0.22 & 45.44$\pm$0.16 & 19.57$\pm$4.39 & 43.26$\pm$0.66 \\
+\multicolumn{6}{@{}l}{\emph{Attention fusion}} \\
+\texttt{attn\_none} & 59.05$\pm$0.91 & 53.89$\pm$0.68 & 49.96$\pm$0.49 & \textbf{37.47$\pm$2.50} & 49.19$\pm$0.59 \\
+\multicolumn{6}{@{}l}{\emph{Attention fusion, input noise}} \\
+\texttt{in\_rand} & 59.96$\pm$0.64 & \textbf{60.04$\pm$0.38} & 50.51$\pm$0.62 & 34.56$\pm$2.68 & 51.03$\pm$0.18 \\
+\texttt{in\_min} & \textbf{60.17$\pm$0.81} & 59.43$\pm$0.88 & 49.98$\pm$0.78 & 36.25$\pm$0.95 & 50.84$\pm$0.79 \\
+\texttt{in\_max\_xm} & 59.00$\pm$0.88 & 58.66$\pm$0.38 & 51.48$\pm$0.42 & 32.62$\pm$1.65 & 50.73$\pm$0.09 \\
+\texttt{in\_rsn} & 59.78$\pm$0.35 & 59.77$\pm$0.50 & \textbf{51.83$\pm$0.81} & 32.05$\pm$1.56 & \textbf{51.18$\pm$0.34} \\
+\texttt{in\_rwn} & 58.70$\pm$1.19 & 58.84$\pm$0.61 & 51.78$\pm$0.35 & 33.40$\pm$0.96 & 51.07$\pm$0.35 \\
+\bottomrule
+\end{tabular}

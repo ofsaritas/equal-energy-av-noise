@@ -1,0 +1,21 @@
+PASS rms 1x28x28 max baðýl hata 1.26e-07
+PASS band payý 1x28x28 max mutlak sapma 7.80e-08 (küçük girdide boþ bant olabilir)
+PASS rms 1x112x112 max baðýl hata 1.52e-07
+PASS band payý 1x112x112 max mutlak sapma 1.12e-07 (küçük girdide boþ bant olabilir)
+PASS rms 3x64x64 max baðýl hata 1.50e-07
+PASS band payý 3x64x64 max mutlak sapma 7.74e-08 (küçük girdide boþ bant olabilir)
+PASS rms 1x33x31 max baðýl hata 1.13e-07
+PASS band payý 1x33x31 max mutlak sapma 6.07e-08 (küçük girdide boþ bant olabilir)
+PASS rms 1x257x188 max baðýl hata 1.36e-07
+PASS band payý 1x257x188 max mutlak sapma 9.66e-08 (küçük girdide boþ bant olabilir)
+PASS rms 2x8x9 max baðýl hata 1.21e-07
+PASS band payý 2x8x9 max mutlak sapma 8.13e-08 (küçük girdide boþ bant olabilir)
+PASS s=0 -> 0 
+PASS x=0 -> 0 
+PASS pi_k=0 bandý sýfýr enerji max 5.87e-15
+PASS beta bütçesi 
+PASS white_pi 28x28 max 0.0012
+PASS white_pi 33x31 max 0.0010
+PASS white_pi 112x112 max 0.0001
+PASS gradyan pi, s 
+FAILS=0
