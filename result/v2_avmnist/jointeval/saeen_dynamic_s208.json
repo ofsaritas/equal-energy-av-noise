@@ -1,0 +1,14 @@
+{
+ "method": "saeen_dynamic",
+ "seed": 208,
+ "dataset": "avmnist",
+ "mode": "joint",
+ "conds": {
+  "J1": 0.6704,
+  "J2": 0.436,
+  "J3": 0.3557,
+  "J4": 0.2008,
+  "J5": 0.6097,
+  "J6": 0.5671
+ }
+}

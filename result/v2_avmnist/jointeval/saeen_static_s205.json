@@ -1,0 +1,14 @@
+{
+ "method": "saeen_static",
+ "seed": 205,
+ "dataset": "avmnist",
+ "mode": "joint",
+ "conds": {
+  "J1": 0.6751,
+  "J2": 0.499,
+  "J3": 0.3512,
+  "J4": 0.1888,
+  "J5": 0.5964,
+  "J6": 0.5782
+ }
+}

@@ -68,7 +68,6 @@ BRMF~\cite{zhu2026brmf} treats imbalance and cross-modal conflict as beneficial 
 \paragraph{Noise as regularisation and augmentation.}
 Training with small input noise is equivalent to a Tikhonov-type regulariser for a sum-of-squares error~\cite{bishop1995noise}, and dropout is the best-known noise-based regulariser~\cite{srivastava2014dropout}.
 For unimodal robustness, Gaussian noise augmentation with a tuned level generalises to unseen corruptions and adversarial noise improves it further~\cite{rusak2020simple}, while Gaussian augmentation and adversarial training help against high-frequency but can hurt against low-frequency corruptions~\cite{yin2019fourier}.
-Our twelve test conditions follow the idea of corruption benchmarks~\cite{hendrycks2019benchmarking}.
 Random-level Gaussian input noise is therefore not new; what we add is a controlled multimodal test of whether such noise should be learned.
 
 \paragraph{Multimodal imbalance and missing modalities.}
@@ -144,7 +143,6 @@ The six paired comparisons per dataset (\texttt{saeen\_static} and \texttt{saeen
 \subsection{Other injection sites}
 To place input noise in context, the same protocol includes feature noise (fixed, or learned with a Kullback--Leibler prior), modality dropout, re-implementations of OGM-GE and TEMPO, attention-weight dropout and attention-logit noise, and fixed-level or KL-prior input noise; the KL-prior methods are \emph{not} implementations of VPN.
 Except in Section~\ref{sec:vpn}, all noise, dropout and masking are off at inference.
-A table relating the method names to the code is in the supplementary material.
 
 \section{Experimental setup}\label{sec:setup}
 \paragraph{Datasets.}
@@ -209,11 +207,11 @@ Table~\ref{tab:exact} gives the results of the re-test of Section~\ref{sec:exact
 Against white noise of equal energy, SAEEN gains $+2.26$ (static) and $+2.02$ (dynamic) points in the corruption mean on AV-MNIST (adjusted $p=0.001$ and $0.001$) and $+0.10$ to $+0.66$ points on AVE and CREMA-D, where no interval excludes zero.
 Against random-spectrum noise it is not better on any dataset: the differences lie between $-0.26 to +0.21$ points, and equivalence within $\pm1$ point is supported (unadjusted $p$ of the two one-sided tests below 0.05) on AV-MNIST ($p=0.018$ and $0.023$) and AVE ($0.043$ and $0.030$) but not on CREMA-D ($0.062$ and $0.064$).
 By the rule fixed beforehand, SAEEN passes on 0 and 0 of the three datasets (static and dynamic), so it is not a contribution; the smallest adjusted $p$ against \texttt{ex\_rsn} is 1.00.
-On AV-MNIST, random-spectrum noise itself gains $+2.10$ points over white noise (exploratory, raw $p=0.001$), as much as SAEEN, so the gain there comes from randomising the spectrum and not from measuring sensitivity.
-Permuting the sensitivities does not change the result significantly ($+1.21$ points on AV-MNIST, raw $p=0.077$), so the data do not show that the order of the sensitivities matters.
+On AV-MNIST, random-spectrum noise itself gains $+2.10$ points over white noise (exploratory, raw $p=0.001$), as much as SAEEN, which suggests that the gain there comes from randomising the spectrum and not from measuring sensitivity.
+Permuting the sensitivities does not change the result significantly ($+1.21$ points on AV-MNIST, raw $p=0.077$), so the order of the sensitivities is not shown to matter.
 On AVE, \texttt{saeen\_static} loses $1.22$ points of clean accuracy against \texttt{ex\_rsn}, more than the tolerance.
 The signal-power rule is worse than white noise on all three datasets ($-7.40$, $-2.08$ and $-2.65$ points; raw $p<0.01$), whereas with the approximate protocol it was above it on AV-MNIST ($+1.41$ points, other seeds, so descriptive).
-In an exploratory contrast fixed before it was computed (supplementary material), the advantage of random-spectrum noise over white noise is larger under pink than under Gaussian corruptions, by $+1.82$, $+1.66$ and $+1.12$ points on AV-MNIST, AVE and CREMA-D (adjusted $p=0.050$, $0.006$, $0.073$), from the image and not the audio.
+In an exploratory contrast fixed before it was computed (supplementary material), the advantage of random-spectrum noise over white noise is larger under pink than under Gaussian corruptions in all three datasets, by $+1.82$, $+1.66$ and $+1.12$ points on AV-MNIST, AVE and CREMA-D (adjusted $p=0.050$, $0.006$, $0.073$), significant after correction only on AVE, and coming from the image and not the audio.
 The test sets were seen in earlier experiments, so these are benchmark results and not an independent confirmation, and the CREMA-D split is not speaker-independent.
 
 \begin{table}[t]
@@ -264,8 +262,7 @@ The removal conditions are then no longer unseen, and the analysis is explorator
 \subsection{What the results say about learning the noise}
 None of the learned forms studied here (KL-prior, loss-minimising, min-max and VPN-style) showed a gain in the corruption mean over random noise that survives correction; the KL-prior noise and the VPN-style noise with free energy were not matched in energy and were weaker than the random noise.
 The loss-minimising allocation moved the noise where it disturbs little; the min-max allocation was not distinguishable from a fixed rule under the same constraint; and the VPN generator stayed at a very small amplitude, also in the authors' own training setting, without improving on no noise or on noise of the same rms; at fixed energy our adaptation did not improve on random noise.
-For the loss-minimising allocation, a plausible reading is that the training loss gives the generator no reason to disturb what the classifier uses, although such disturbance is what builds robustness.
-This is an interpretation, not something we have proved.
+For the loss-minimising allocation, a plausible (unproved) reading is that the training loss gives the generator no reason to disturb what the classifier uses, although such disturbance builds robustness.
 At exactly equal energy, allocating the noise by measured sensitivity did not beat random-spectrum noise either (Section~\ref{sec:exactres}); the gain over white noise that it showed on AV-MNIST was matched by randomising the spectrum.
 The results agree with the view that random noise can already be beneficial~\cite{li2022pi}.
 They do \emph{not} show that learned noise cannot be beneficial: we tested the authors' generator in their setting only on two image datasets, and other generators, objectives, pretrained backbones or tasks may behave differently.

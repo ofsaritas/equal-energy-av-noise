@@ -1,0 +1,14 @@
+{
+ "method": "saeen_shuffle",
+ "seed": 203,
+ "dataset": "avmnist",
+ "mode": "joint",
+ "conds": {
+  "J1": 0.6128,
+  "J2": 0.3445,
+  "J3": 0.3055,
+  "J4": 0.1726,
+  "J5": 0.5908,
+  "J6": 0.522
+ }
+}
