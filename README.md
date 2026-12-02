@@ -66,7 +66,7 @@ Experiments ran on one NVIDIA L40S, Python 3.11, PyTorch 2.5.1.
 * The code hash stored in the results is not identical across runs, because options were added while experiments were running.
 * `result/ogmge_v1_tanh_ratio_minus1/` holds superseded OGM-GE runs; only `result/final_*` is reported.
 * Result files contain the local output paths of the machine they were produced on.
-* No licence file is included yet.
+* The code and the result files are released under the MIT licence (`LICENSE`). The datasets are not included and keep their own licences; the manuscript text and figures are not covered by this licence.
 
 ## Status of the 2-3 December 2026 additions
 
