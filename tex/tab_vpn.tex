@@ -3,23 +3,23 @@
 & \multicolumn{2}{c}{AV-MNIST} & \multicolumn{2}{c}{AVE} & \multicolumn{2}{c}{CREMA-D} \\
 Method & clean & corr. & clean & corr. & clean & corr. \\
 \midrule
-\multicolumn{7}{@{}l}{\emph{Test noise off}} \\
-\texttt{no noise} & 71.87$\pm$0.20 & 42.63$\pm$1.58 & 74.37$\pm$1.68 & 52.75$\pm$1.18 & 67.63$\pm$2.25 & 54.47$\pm$1.89 \\
-\texttt{vpn} & 71.78$\pm$0.26 & 42.22$\pm$0.34 & 74.37$\pm$1.83 & 52.77$\pm$1.56 & 66.34$\pm$0.94 & 53.96$\pm$1.41 \\
-\texttt{vpn\_match} & 71.66$\pm$0.21 & 42.47$\pm$0.98 & 75.18$\pm$1.31 & 53.45$\pm$1.66 & 66.61$\pm$2.26 & 53.19$\pm$1.74 \\
-\texttt{rand} & 72.33$\pm$0.34 & 53.13$\pm$0.56 & 73.71$\pm$3.12 & 56.84$\pm$1.20 & 73.52$\pm$2.61 & 61.96$\pm$1.62 \\
-\texttt{vpn\_eq} & 72.27$\pm$0.45 & 45.92$\pm$0.62 & 73.76$\pm$0.77 & 57.32$\pm$0.76 & 72.88$\pm$2.48 & 61.93$\pm$2.01 \\
+\multicolumn{7}{@{}l}{Test noise off} \\
+no noise & 71.87$\pm$0.20 & 42.63$\pm$1.58 & 74.37$\pm$1.68 & 52.75$\pm$1.18 & 67.63$\pm$2.25 & 54.47$\pm$1.89 \\
+vpn & 71.78$\pm$0.26 & 42.22$\pm$0.34 & 74.37$\pm$1.83 & 52.77$\pm$1.56 & 66.34$\pm$0.94 & 53.96$\pm$1.41 \\
+vpn\_match & 71.66$\pm$0.21 & 42.47$\pm$0.98 & 75.18$\pm$1.31 & 53.45$\pm$1.66 & 66.61$\pm$2.26 & 53.19$\pm$1.74 \\
+rand & 72.33$\pm$0.34 & 53.13$\pm$0.56 & 73.71$\pm$3.12 & 56.84$\pm$1.20 & 73.52$\pm$2.61 & 61.96$\pm$1.62 \\
+vpn\_eq & 72.27$\pm$0.45 & 45.92$\pm$0.62 & 73.76$\pm$0.77 & 57.32$\pm$0.76 & 72.88$\pm$2.48 & 61.93$\pm$2.01 \\
 \midrule
-\multicolumn{7}{@{}l}{\emph{Test noise on}} \\
-\texttt{vpn} & 71.78$\pm$0.26 & 42.22$\pm$0.34 & 74.21$\pm$1.90 & 52.66$\pm$1.54 & 66.80$\pm$1.05 & 54.01$\pm$1.44 \\
-\texttt{vpn\_match} & 71.66$\pm$0.21 & 42.47$\pm$0.98 & 75.18$\pm$1.05 & 53.28$\pm$1.45 & 66.61$\pm$2.46 & 52.78$\pm$1.96 \\
-\texttt{rand} & 71.70$\pm$0.24 & 51.48$\pm$0.40 & 70.51$\pm$1.69 & 54.22$\pm$1.04 & 71.08$\pm$1.55 & 59.59$\pm$0.79 \\
-\texttt{vpn\_eq} & 72.37$\pm$0.43 & 45.65$\pm$0.58 & 72.18$\pm$1.02 & 55.46$\pm$0.64 & 71.77$\pm$1.74 & 60.83$\pm$1.59 \\
+\multicolumn{7}{@{}l}{Test noise on} \\
+vpn & 71.78$\pm$0.26 & 42.22$\pm$0.34 & 74.21$\pm$1.90 & 52.66$\pm$1.54 & 66.80$\pm$1.05 & 54.01$\pm$1.44 \\
+vpn\_match & 71.66$\pm$0.21 & 42.47$\pm$0.98 & 75.18$\pm$1.05 & 53.28$\pm$1.45 & 66.61$\pm$2.46 & 52.78$\pm$1.96 \\
+rand & 71.70$\pm$0.24 & 51.48$\pm$0.40 & 70.51$\pm$1.69 & 54.22$\pm$1.04 & 71.08$\pm$1.55 & 59.59$\pm$0.79 \\
+vpn\_eq & 72.37$\pm$0.43 & 45.65$\pm$0.58 & 72.18$\pm$1.02 & 55.46$\pm$0.64 & 71.77$\pm$1.74 & 60.83$\pm$1.59 \\
 \midrule
-\multicolumn{7}{@{}l}{\emph{Training noise rms / input rms (\%), image and audio}} \\
-\texttt{vpn} & \multicolumn{2}{c}{0.05, 0.19} & \multicolumn{2}{c}{0.37, 0.33} & \multicolumn{2}{c}{4.35, 0.08} \\
-\texttt{vpn\_match} & \multicolumn{2}{c}{0.06, 0.21} & \multicolumn{2}{c}{0.39, 0.34} & \multicolumn{2}{c}{4.37, 0.03} \\
-\texttt{rand} & \multicolumn{2}{c}{50.10, 49.96} & \multicolumn{2}{c}{49.81, 50.17} & \multicolumn{2}{c}{49.97, 49.89} \\
-\texttt{vpn\_eq} & \multicolumn{2}{c}{50.01, 50.08} & \multicolumn{2}{c}{50.26, 50.11} & \multicolumn{2}{c}{49.59, 49.86} \\
+\multicolumn{7}{@{}l}{Training noise rms / input rms (\%), image and audio} \\
+vpn & \multicolumn{2}{c}{0.05, 0.19} & \multicolumn{2}{c}{0.37, 0.33} & \multicolumn{2}{c}{4.35, 0.08} \\
+vpn\_match & \multicolumn{2}{c}{0.06, 0.21} & \multicolumn{2}{c}{0.39, 0.34} & \multicolumn{2}{c}{4.37, 0.03} \\
+rand & \multicolumn{2}{c}{50.10, 49.96} & \multicolumn{2}{c}{49.81, 50.17} & \multicolumn{2}{c}{49.97, 49.89} \\
+vpn\_eq & \multicolumn{2}{c}{50.01, 50.08} & \multicolumn{2}{c}{50.26, 50.11} & \multicolumn{2}{c}{49.59, 49.86} \\
 \bottomrule
 \end{tabular}
