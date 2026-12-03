@@ -12,18 +12,13 @@ Author: Ömer Faruk Sarıtaş, Department of Computer Engineering, Kayseri Unive
 |---|---|
 | `kod/sipn/` | code; see `kod/sipn/README.md` |
 | `result/` | one JSON per run (test metrics, training log, arguments, code hash), statistics and the number audit |
-| `tex/` | manuscript and supplement: templates, rendered sources, bibliography, tables, figures, PDFs |
+| `tex/` | generated tables, figures and bibliography |
 | `docs/` | plans and reports (in Turkish): `vpn_preregistration.md`, `PROTOCOL_LOCK.md` (pre-specified protocol of the exact-energy re-test with dated amendments), `vpn_resmi_onkayit.md`, audits and result notes |
 
-## Numbers in the manuscript
+## Tables and figures
 
-Tables and figures are generated from `result/`. In the text, every **result** value is a placeholder in
-`tex/main_template.tex` that `kod/sipn/build_paper.py` computes from the JSON files. Protocol constants (learning rates,
-epochs, sample counts) and two values quoted from another paper are written directly in the template;
-the script compares the main run settings with the `args` stored in the results (`result/sayi_denetimi.md`).
-Edit the templates, not `main.tex` or `supplement.tex`.
-
-## Rebuild the paper from the stored results
+Tables and figures are generated from `result/` and kept in `tex/` (generated tables, figures and the bibliography). The manuscript
+itself is not part of this repository.
 
 ```bash
 pip install -r requirements.txt
@@ -32,8 +27,6 @@ python -I kod/sipn/make_figs.py
 python -I kod/sipn/indrop_stats.py
 python -I kod/sipn/new_meta.py
 python -I kod/sipn/vpn_stats.py
-python -I kod/sipn/build_paper.py
-cd tex && pdflatex main && bibtex main && pdflatex main && pdflatex main && pdflatex supplement && pdflatex supplement
 ```
 
 ## Data (not included)
