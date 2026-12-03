@@ -154,7 +154,7 @@ The plan preceded the runs, and the supplementary material lists its three amend
 \subsection{Exact-energy re-test}\label{sec:exact}
 The protocol of Section~\ref{sec:eq} matches the energy only approximately, because noise is added to the rfft2 coefficients without Hermitian symmetry.
 We measured the ratio of noise energy to target on 4\,096 synthetic uniform-random inputs with $s=1$, using the sizes of the AV-MNIST and CREMA-D inputs.
-The ratio was 0.88--0.97 for the AV-MNIST image size, with 0.65--1.14 for single samples and the lowest values for allocations concentrated in the lowest band, and 0.97--1.00 for the other sizes.
+The ratio was 0.88--0.97 for the AV-MNIST image size, with a 5--95\,\% range of 0.65--1.14 across single samples for the lowest band, and the lowest values for allocations concentrated in the lowest band, and 0.97--1.00 for the other sizes.
 Sizes of AVE and VGGSound-30 inputs were not measured.
 These numbers show how the protocol can deviate and are not the realised energy of earlier training runs.
 All sections except Sections~\ref{sec:exact} and~\ref{sec:exactres} use the approximate protocol.
@@ -235,13 +235,13 @@ Beyond Gaussian corruptions, in\_rand reaches «m(A,rand,'unseen')|50.11», «m(
 \subsection{Learned versus random noise at equal energy}\label{sec:learned}
 The key paired comparisons are in the supplementary material.
 The allocation that minimises the loss, in\_min, does not beat random noise.
-On AV-MNIST random noise is better by $«d(A,rand,mn)|+5.85»$ points, with an interval of $«ci(A,rand,mn)|[+3.22, +8.48]»$ and an adjusted $p$ of $«ph(A,rand,mn)|0.084»$.
+On AV-MNIST random noise is higher by $«d(A,rand,mn)|+5.85»$ points, with an interval of $«ci(A,rand,mn)|[+3.22, +8.48]»$ and an adjusted $p$ of $«ph(A,rand,mn)|0.084»$, which is not significant.
 Differences on CREMA-D, AVE and VGGSound-30 are $«d(C,rand,mn)|+0.79»$, $«d(E,rand,mn)|+0.66»$ and $«d(V,rand,mn)|+0.18»$ points, which cannot be told apart from zero.
 The generator moves the noise away from the low frequencies.
 At the end of training, the relative amplitudes over the four bands, with white noise equal to 1, are («alloc(A,mn,'img')») for the image and («alloc(A,mn,'aud')») for the audio on AV-MNIST.
 On CREMA-D they are («alloc(C,mn,'img')|0.34, 0.44, 1.35, 0.78») and («alloc(C,mn,'aud')|0.03, 0.76, 0.91, 0.09»), and on AVE they are («alloc(E,mn,'img')|0.19, 0.29, 1.41, 0.62») and («alloc(E,mn,'aud')|0.36, 1.03, 0.83, 1.06»).
 
-Maximising the loss avoids this problem.
+Maximising the loss does not show this problem.
 The method in\_max\_xm has a corruption mean of «m(A,xm)|56.16»\,\% on AV-MNIST against «m(A,rand)|53.01»\,\% for random noise.
 The difference of $«d(A,xm,rand)|+3.15»$ points has an interval of $«ci(A,xm,rand)|[+1.08, +5.23]»$ and does not survive correction, with an adjusted $p$ of $«ph(A,xm,rand)|0.283»$.
 On the other datasets the differences are $«d(C,xm,rand)|+0.05»$, $«d(E,xm,rand)|+0.87»$ and $«d(V,xm,rand)|-0.30»$ points.
@@ -344,9 +344,9 @@ The VPN generator stayed at a very small amplitude, also in the authors' own tra
 At fixed energy our adaptation did not improve on random noise.
 For the loss-minimising allocation, a plausible but unproved reading is that the training loss gives the generator no reason to disturb what the classifier uses, although such disturbance builds resilience.
 At exactly equal energy, allocating the noise by measured sensitivity did not beat random-spectrum noise either (Section~\ref{sec:exactres}), and the gain over white noise that it showed on AV-MNIST was matched by randomising the spectrum.
-They do not show that learned noise cannot be beneficial, because we tested the authors' generator in their setting only on two image datasets, and other generators, objectives, pretrained backbones or tasks may behave differently.
+These results do not show that learned noise cannot be beneficial, because we tested the authors' generator in their setting only on two image datasets, and other generators, objectives, pretrained backbones or tasks may behave differently.
 For audio-visual classifiers like these, inexpensive measures were effective.
-They were input noise with a random level, a random colour when low-frequency noise matters, and zeroing modalities at the input in training when they can be missing.
+The measures that worked were input noise with a random level, a random colour when low-frequency noise matters, and zeroing modalities at the input in training when they can be missing.
 Studies that propose learned noise should include random noise with the same energy and a fixed rule that obeys the same constraints.
 
 The datasets are small or moderately sized classification problems, and audio is processed as a spectrogram image.
