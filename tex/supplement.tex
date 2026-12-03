@@ -44,26 +44,26 @@ vpn, vpn\_eq, rand, vpn\_match & vpn, vpneq, rand2, vpnmatch \\
 The methods that do not act on the input change the corruption mean, relative to the same fusion network without noise, by at most 2.0, 2.9, 1.4 and 1.4 points.
 The level also matters, because a fixed level (in\_fixed) gives a lower corruption mean than a random level on all three datasets where it was run (44.60, 52.81, 54.15\,\%).
 
-Tables~\ref{tab:mainav}, \ref{tab:maincr}, \ref{tab:mainave} and~\ref{tab:mainvgg} give the results of the approximate-energy protocol, with five seeds and three seeds on VGGSound-30 (reduced protocol). The Gaussian column is the mean over the four Gaussian-noise conditions, the unseen column the mean over the six blur and pink-noise conditions, the removal column the mean over the two removal conditions, and the mean column the mean over all twelve. Entries are the mean $\pm$ the sample standard deviation, and bold marks the best value in each column. Figure~\ref{fig:robust} shows the corruption mean of all methods, with bars for the mean, whiskers for the sample standard deviation and dots for single seeds.
+Tables~\ref{tab:mainav}, \ref{tab:maincr}, \ref{tab:mainave} and~\ref{tab:mainvgg} give the results of the approximate protocol, with five seeds and three seeds on VGGSound-30 (reduced protocol). The Gaussian column is the mean over the four Gaussian-noise conditions, the unseen column the mean over the six blur and pink-noise conditions, the removal column the mean over the two removal conditions, and the mean column the mean over all twelve. Entries are the mean $\pm$ the sample standard deviation, and bold marks the best value in each column. Figure~\ref{fig:robust} shows the corruption mean of all methods, with bars for the mean, whiskers for the sample standard deviation and dots for single seeds.
 \begin{table}[!ht]
 \centering\footnotesize
 \resizebox{\textwidth}{!}{\input{tab_main_avmnist}}
-\caption{AV-MNIST, approximate-energy protocol.}\label{tab:mainav}
+\caption{AV-MNIST, approximate protocol.}\label{tab:mainav}
 \end{table}
 \begin{table}[!ht]
 \centering\footnotesize
 \resizebox{\textwidth}{!}{\input{tab_main_cremad}}
-\caption{CREMA-D, approximate-energy protocol.}\label{tab:maincr}
+\caption{CREMA-D, approximate protocol.}\label{tab:maincr}
 \end{table}
 \begin{table}[!ht]
 \centering\footnotesize
 \resizebox{\textwidth}{!}{\input{tab_main_ave}}
-\caption{AVE, approximate-energy protocol.}\label{tab:mainave}
+\caption{AVE, approximate protocol.}\label{tab:mainave}
 \end{table}
 \begin{table}[!ht]
 \centering\footnotesize
 \resizebox{\textwidth}{!}{\input{tab_main_vgg}}
-\caption{VGGSound-30, approximate-energy protocol.}\label{tab:mainvgg}
+\caption{VGGSound-30, approximate protocol.}\label{tab:mainvgg}
 \end{table}
 \begin{figure}[!ht]
 \centering
@@ -158,7 +158,7 @@ The plan was written on 1 December 2026, before any result of this experiment. I
 \caption{Variational $\pi$-noise and controls.}\label{tab:vpn}
 \end{table}
 \subsection{All pre-specified tests}
-Table~\ref{tab:vpnpairs} gives the seed-paired differences in points with 95\,\% intervals and Holm-adjusted $p$ values (11 tests per dataset). The test noise is off unless stated.
+Table~\ref{tab:vpnpairs} gives the seed-paired differences in points with 95\,\% intervals and adjusted $p$ values (11 tests per dataset). The test noise is off unless stated.
 \begin{table}[!ht]
 \centering\footnotesize
 \resizebox{\textwidth}{!}{\input{tab_vpn_pairs}}
@@ -176,7 +176,7 @@ Table~\ref{tab:vpngrid} gives the best validation accuracy (\%) of seed 0 for ea
 \subsection{Variational $\pi$-noise in the authors' own training setting}\label{sec:vpnresmi}
 The plan was written on 1 December 2026, before any run of this experiment (docs/vpn\_resmi\_onkayit.md in the repository). The datasets are Fashion-MNIST (50\,000 training, 10\,000 validation, 10\,000 test) and CIFAR-10 (45\,000, 5\,000, 10\,000), inputs in $[0,1]$, no augmentation. The networks are a three-layer fully connected network (DNN3) and ResNet-18. The generator has three fully connected layers initialised from $\mathcal{N}(0,0.002)$, its standard deviation is $|$output$|$, and its input is $x+0.01\,y/9$. Setting A uses SGD with learning rate 0.1, momentum 0.9, weight decay $5\times10^{-4}$, a cosine schedule, batch size 256 and 200 epochs, the defaults of the public code. Setting B uses learning rate $10^{-3}$ and 40 (DNN3) or 100 (ResNet-18) epochs, as in the paper's text. The loss is the cross-entropy on the noisy input only. The reported accuracy is that of the last epoch (no selection), and the seeds are 0--4. Nothing was tuned. The pre-specified tests per dataset, network and setting were vpn$-$no noise, vpn$-$match, match$-$no noise and randpix$-$no noise, each with the noise off and on at test time (eight tests, Holm). The stated rule was that the claim is narrowed if vpn exceeds match after correction, that it is strengthened without calling the methods equivalent if the generator is active ($\geq 1\,\%$ noise/input at the last epoch) and does not exceed match, and that an inactive generator is reported as it is.
 
-The public code trains on the whole training set, and we hold out a validation split that was not used for any choice. The authors' public repository is github.com/hyzhang98/VPN, and it was read on 1 December 2026. The code was re-implemented, not copied (kod/sipn/train\_vpn\_img.py). Six runs (four match runs of ResNet-18 on Fashion-MNIST, setting A, and one base and one randpix run of ResNet-18 on CIFAR-10, setting A) stopped with an operating-system write error (OSError 22, noted at the time; the logs were overwritten by the re-runs) and were re-run from the start with the same code and seed; no result of an interrupted run was used. Our baselines under setting A (DNN3: 90.26 and 54.82\,\% on Fashion-MNIST and CIFAR-10) differ from the baselines reported in the paper's table (81.57 and 46.92\,\%, as read on 1 December 2026 and not re-checked since), which suggests that the paper's table was produced with a different training setting, but we could not establish which. Table~\ref{tab:vpnres} gives the test accuracy (\%) with the noise off (mean over five seeds), the noise of the generator relative to the input rms at the last epoch, and the seed-paired differences in points with Holm-adjusted $p$ values in parentheses (eight tests per row). The randpix method is the paper's random baseline (standard Gaussian noise on 10\,\% of the pixels), and match is isotropic Gaussian noise with the same-seed rms of vpn, epoch by epoch.
+The public code trains on the whole training set, and we hold out a validation split that was not used for any choice. The authors' public repository is github.com/hyzhang98/VPN, and it was read on 1 December 2026. The code was re-implemented, not copied (kod/sipn/train\_vpn\_img.py). Six runs (four match runs of ResNet-18 on Fashion-MNIST, setting A, and one base and one randpix run of ResNet-18 on CIFAR-10, setting A) stopped with an operating-system write error (OSError 22, noted at the time; the logs were overwritten by the re-runs) and were re-run from the start with the same code and seed; no result of an interrupted run was used. Our baselines under setting A (DNN3: 90.26 and 54.82\,\% on Fashion-MNIST and CIFAR-10) differ from the baselines reported in the paper's table (81.57 and 46.92\,\%, as read on 1 December 2026 and not re-checked since), which suggests that the paper's table was produced with a different training setting, but we could not establish which. Table~\ref{tab:vpnres} gives the test accuracy (\%) with the noise off (mean over five seeds), the noise of the generator relative to the input rms at the last epoch, and the seed-paired differences in points with adjusted $p$ values in parentheses (eight tests per row). The randpix method is the paper's random baseline (standard Gaussian noise on 10\,\% of the pixels), and match is isotropic Gaussian noise with the same-seed rms of vpn, epoch by epoch.
 \begin{table}[!ht]
 \centering\scriptsize
 \resizebox{\textwidth}{!}{\input{tab_vpn_resmi}}
@@ -190,7 +190,7 @@ Table~\ref{tab:energy} gives the ratio of the noise energy $\mathrm{rms}(\delta)
 \centering\footnotesize
 \begin{tabular}{@{}lcccc@{}}
 \toprule
-Input & white & lowest band & signal power & random spectrum \\
+Input & white & lowest band & signal power & random-spectrum noise \\
 \midrule
 AV-MNIST image $1\times28\times28$ & 0.965 & 0.883 & 0.896 & 0.938 \\
 AV-MNIST audio $1\times112\times112$ & 0.991 & 0.975 & 0.978 & 0.983 \\
@@ -204,7 +204,7 @@ CREMA-D spectrogram $1\times257\times188$ & 0.995 & 0.982 & 0.984 & 0.990 \\
 The plan (docs/PROTOCOL\_LOCK.md in the repository) was written on 2 December 2026 after a three-seed pilot on AV-MNIST (seeds 100--102; descriptive; not part of any statistic) and before any run with seeds 200--209. No hyperparameter was changed after the pilot. The rule for contribution, the six-test family, the tolerance of one point and the equivalence margin were fixed there.
 A first launch of the confirmatory runs was aborted without any result because the GPU memory was exhausted and a script had a quoting error, and its partial logs are kept. A run-time check of the realised energy ratio stopped one AV-MNIST run after 15 epochs because one sample of a batch had $s=0$ (the noise is zero by definition, so the ratio of that sample is zero): the check was corrected to ignore samples with zero target and the run was repeated; runs started before the correction ran the earlier check, with identical training logic (the code hash stored in each result file is computed when the run ends, so all 210 files carry the same hash and the hash does not show which version a run started with). All 210 runs (three datasets, seven methods, ten seeds) finished. Best-epoch weights are saved for every run. GPU determinism was not enforced.
 \subsection{All pre-specified tests}
-Table~\ref{tab:exacttests} gives the seed-paired differences in points with 95\,\% intervals in the corruption mean for the six pre-specified comparisons, with the Holm-adjusted $p$ value in parentheses and the unadjusted $p$ values of the two one-sided equivalence tests against $\pm1$ point. It also gives the clean-accuracy differences and, below the rule, exploratory comparisons with raw $p$ values. Each method and dataset has ten seeds.
+Table~\ref{tab:exacttests} gives the seed-paired differences in points with 95\,\% intervals in the corruption mean for the six pre-specified comparisons, with the adjusted $p$ value in parentheses and the unadjusted $p$ values of the two one-sided equivalence tests against $\pm1$ point. It also gives the clean-accuracy differences and, below the rule, exploratory comparisons with raw $p$ values. Each method and dataset has ten seeds.
 \begin{table}[!ht]
 \centering\footnotesize
 \resizebox{\textwidth}{!}{\input{tab_exact_tests}}
@@ -229,11 +229,11 @@ Loss increase (nat) caused by noise of strength 0.25--0.75 confined to one radia
 The grid over $\alpha$ ($\{0.25,0.5,0.75\}$), VGGSound-30 and other backbones were not run.
 
 \section{Tables and figures moved from the main text}\label{sec:movedfloats}
-Table~\ref{tab:pairs} gives the seed-paired differences (A $-$ B) in the corruption mean of the approximate-energy protocol with five seeds, in percentage points, with Holm-adjusted $p$ values in parentheses and 95\,\% confidence intervals below. The comparisons with in\_rsn belong to the random-spectrum family and the others to the main family. Figure~\ref{fig:alloc} shows the relative noise amplitude over the four radial bands at the end of training (mean over seeds; white noise $=1$, dashed) for the loss-minimising, min-max and fixed-rule allocations. On VGGSound-30 only in\_min of these four was run. Figure~\ref{fig:band} shows the accuracy lost under noise of equal energy placed in a single band, with three seeds, and the audio input scale of CREMA-D makes this test much stronger there.
+Table~\ref{tab:pairs} gives the seed-paired differences (A $-$ B) in the corruption mean of the approximate protocol with five seeds, in percentage points, with adjusted $p$ values in parentheses and 95\,\% confidence intervals below. The comparisons with in\_rsn belong to the random-spectrum family and the others to the main family. Figure~\ref{fig:alloc} shows the relative noise amplitude over the four radial bands at the end of training (mean over seeds; white noise $=1$, dashed) for the loss-minimising, min-max and fixed-rule allocations. On VGGSound-30 only in\_min of these four was run. Figure~\ref{fig:band} shows the accuracy lost under noise of equal energy placed in a single band, with three seeds, and the audio input scale of CREMA-D makes this test much stronger there.
 \begin{table}[!ht]
 \centering\footnotesize
 \resizebox{\textwidth}{!}{\input{tab_c_pairs}}
-\caption{Paired differences, approximate-energy protocol.}\label{tab:pairs}
+\caption{Paired differences, approximate protocol.}\label{tab:pairs}
 \end{table}
 
 \begin{figure}[!ht]
@@ -249,7 +249,7 @@ Table~\ref{tab:pairs} gives the seed-paired differences (A $-$ B) in the corrupt
 \end{figure}
 
 \section{Main-text table moved here}\label{sec:movedmain}
-Table~\ref{tab:main} gives the clean accuracy and the corruption mean (\%) of the 22 methods of the approximate-energy protocol, as the mean over five seeds (three on VGGSound-30). Bold marks the best value in a column, and a dash means that a method was not run under the reduced protocol. The standard deviations and the Gaussian, unseen and removal groups are in the tables of Section~S2.
+Table~\ref{tab:main} gives the clean accuracy and the corruption mean (\%) of the 22 methods of the approximate protocol, as the mean over five seeds (three on VGGSound-30). Bold marks the best value in a column, and a dash means that a method was not run under the reduced protocol. The standard deviations and the Gaussian, unseen and removal groups are in the tables of Section~S2.
 \begin{table}[!ht]
 \centering\footnotesize
 \resizebox{\textwidth}{!}{\input{tab_c_main}}
