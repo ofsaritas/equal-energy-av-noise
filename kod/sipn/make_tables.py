@@ -34,7 +34,7 @@ from build_paper import NAMES  # makaledeki adlar
 
 
 def tt(name):
-    return r"\texttt{" + NAMES.get(name, name).replace("_", r"\_") + "}"
+    return NAMES.get(name, name).replace("_", r"\_")
 
 
 def load(d, m, seeds=None):
@@ -86,7 +86,7 @@ for ds, title in DS.items():
     best = [max(v[i] for v in avail.values()) for i in range(len(COLS))]
     L = [r"\begin{tabular}{@{}lccccc@{}}", r"\toprule", "Method & " + " & ".join(c for c, _ in COLS) + r" \\", r"\midrule"]
     for gname, names in ROWS:
-        L.append(r"\multicolumn{6}{@{}l}{\emph{" + gname + r"}} \\")
+        L.append(r"\multicolumn{6}{@{}l}{" + gname + r"} \\")
         for m in names:
             if not data[m]:
                 continue

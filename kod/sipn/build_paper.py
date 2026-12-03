@@ -402,7 +402,7 @@ def ind_collapse_span():
 
 # ---- küçük tablolar -------------------------------------------------------------------
 def tt(name):
-    return r"\texttt{" + name.replace("_", r"\_") + "}"
+    return name.replace("_", r"\_")
 
 
 def write(name, lines):
@@ -416,7 +416,7 @@ def tab_c_main():
          "Method" + " & clean & corr." * 4 + r" \\", r"\midrule"]
     best = {(ds, col): max(v(ds, k, col) for k in METHODS if has(ds, k)) for ds in ALL for col in ("clean", "corr")}
     for gname, names in (("Late fusion", LATE), ("Attention fusion", ATTN), ("Attention fusion with input noise", INPUT)):
-        L.append(r"\multicolumn{9}{@{}l}{\emph{" + gname + r"}} \\")
+        L.append(r"\multicolumn{9}{@{}l}{" + gname + r"} \\")
         for k in names:
             cells = []
             for ds in ALL:
@@ -458,14 +458,14 @@ def tab_vpn():
     L = [r"\begin{tabular}{@{}lcccccc@{}}", r"\toprule",
          "& " + " & ".join(r"\multicolumn{2}{c}{" + TITLE[x] + "}" for x in VDS) + r" \\",
          "Method" + " & clean & corr." * 3 + r" \\", r"\midrule",
-         r"\multicolumn{7}{@{}l}{\emph{Test noise off}} \\"]
+         r"\multicolumn{7}{@{}l}{Test noise off} \\"]
     for on, names in ((False, VPNM), (True, VPNM[1:])):
         if on:
-            L += [r"\midrule", r"\multicolumn{7}{@{}l}{\emph{Test noise on}} \\"]
+            L += [r"\midrule", r"\multicolumn{7}{@{}l}{Test noise on} \\"]
         for k in names:
             cells = [f"{vm(ds, k, col, on)}$\\pm${vsd(ds, k, col, on)}" for ds in VDS for col in ("clean", "corr")]
             L.append(tt(VNAME[k]) + " & " + " & ".join(cells) + r" \\")
-    L += [r"\midrule", r"\multicolumn{7}{@{}l}{\emph{Training noise rms / input rms (\%), image and audio}} \\"]
+    L += [r"\midrule", r"\multicolumn{7}{@{}l}{Training noise rms / input rms (\%), image and audio} \\"]
     for k in VPNM[1:]:
         cells = [r"\multicolumn{2}{c}{" + f"{100 * vratio(ds, k, 'img'):.2f}, {100 * vratio(ds, k, 'aud'):.2f}" + "}" for ds in VDS]
         L.append(tt(VNAME[k]) + " & " + " & ".join(cells) + r" \\")
@@ -575,10 +575,10 @@ def vr_cfg(cfg, a, b):
 
 def tab_vpn_resmi():
     L = [r"\begin{tabular}{@{}llccccccrrr@{}}", r"\toprule",
-         r"Data & Net / setting & no noise & \texttt{randpix} & \texttt{vpn} & \texttt{match} & noise/input (\%) & & & & \\",
-         r"& & & & & & of \texttt{vpn} & \texttt{vpn}$-$no noise & \texttt{vpn}$-$\texttt{match} & \texttt{randpix}$-$no noise & \\", r"\midrule"]
+         r"Data & Net / setting & no noise & randpix & vpn & match & noise/input (\%) & & & & \\",
+         r"& & & & & & of vpn & vpn$-$no noise & vpn$-$match & randpix$-$no noise & \\", r"\midrule"]
     L = [r"\begin{tabular}{@{}llcccccccc@{}}", r"\toprule",
-         r"Data & Net, setting & no noise & \texttt{randpix} & \texttt{vpn} & \texttt{match} & \texttt{vpn} noise (\%) & \texttt{vpn}$-$no noise & \texttt{vpn}$-$\texttt{match} & \texttt{randpix}$-$no noise \\", r"\midrule"]
+         r"Data & Net, setting & no noise & randpix & vpn & match & vpn noise (\%) & vpn$-$no noise & vpn$-$match & randpix$-$no noise \\", r"\midrule"]
     for c in VRCFG:
         def cell(a, b):
             t = vrt(c, a, b)
@@ -674,7 +674,7 @@ def ex_min_holm_vs(b):
 
 def ex_span_vs(b):
     v = [_ext(ds, a, b)[0]["mean"] for ds in EXDS for a in ("saeen_static", "saeen_dynamic")]
-    return f"{min(v):+.2f} to {max(v):+.2f}"
+    return f"${min(v):+.2f}$ and ${max(v):+.2f}$"
 
 
 def tab_exact():
